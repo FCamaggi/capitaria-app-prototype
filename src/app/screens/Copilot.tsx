@@ -131,11 +131,8 @@ export function Copilot() {
             </motion.div>
           ))}
           {typing && (
-            <motion.div key="typing" className="bubble from-bot typing" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <span />
-              <span />
-              <span />
-              <span className="sr-only">El copiloto está escribiendo</span>
+            <motion.div key="typing" className="bubble from-bot typing" role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+              <span className="text-shimmer">Revisando tu cuenta…</span>
             </motion.div>
           )}
         </AnimatePresence>

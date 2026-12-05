@@ -509,22 +509,7 @@
   color: var(--night-muted);
 }
 .chat-typing {
-  display: inline-flex;
-  gap: 5px;
   padding: 0.95rem 1rem;
-}
-.chat-typing span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--night-muted);
-  animation: chat-dot 900ms var(--ease-in-out) infinite;
-}
-.chat-typing span:nth-child(2) {
-  animation-delay: 150ms;
-}
-.chat-typing span:nth-child(3) {
-  animation-delay: 300ms;
 }
 .chat-suggestions {
   display: flex;
@@ -604,18 +589,9 @@
     transform: translateY(8px);
   }
 }
-@keyframes chat-dot {
-  50% {
-    opacity: 0.35;
-    transform: translateY(-3px);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .chat-msg,
   .chat-handoff {
-    animation: none;
-  }
-  .chat-typing span {
     animation: none;
   }
 }
@@ -1067,15 +1043,48 @@
   white-space: nowrap;
 }
 
-.proof-names {
+/* Sources strip: two copies of the list loop as one marquee (pattern from Magic UI). */
+.proof-marquee {
+  --marquee-gap: 3rem;
   flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--marquee-gap);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.proof-names {
+  flex: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--marquee-gap);
   list-style: none;
   margin: 0;
   padding: 0;
+  animation: proof-marquee 28s linear infinite;
+}
+.proof-marquee:hover .proof-names {
+  animation-play-state: paused;
+}
+.proof-names li {
+  white-space: nowrap;
+}
+@keyframes proof-marquee {
+  to {
+    transform: translateX(calc(-100% - var(--marquee-gap)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proof-marquee {
+    mask-image: none;
+  }
+  .proof-names {
+    flex-wrap: wrap;
+    animation: none;
+  }
+  .proof-names[aria-hidden='true'] {
+    display: none;
+  }
 }
 
 .proof-names li {
@@ -1152,11 +1161,9 @@
     font-size: 1.0625rem;
   }
 
-  .proof-names {
+  .proof-marquee {
+    --marquee-gap: 2rem;
     width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem 1.25rem;
   }
 
   .proof-names li {

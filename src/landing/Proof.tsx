@@ -28,11 +28,20 @@ export default function Proof() {
     <section className="proof-section landing-wrap" aria-label="Evidencia y fuentes del diseño">
       <div className="proof-row" data-reveal style={{ '--stagger': 0 } as CSSProperties}>
         <p className="proof-lead">Diseñado a partir de</p>
-        <ul className="proof-names">
-          {SOURCES.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
+        {/* Marquee adapted from Magic UI (https://magicui.design/docs/components/marquee):
+            two copies of the list scroll as one strip; the copy is hidden from assistive tech. */}
+        <div className="proof-marquee">
+          <ul className="proof-names">
+            {SOURCES.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+          <ul className="proof-names" aria-hidden="true">
+            {SOURCES.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="evidence-grid">

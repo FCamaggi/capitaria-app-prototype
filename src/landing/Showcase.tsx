@@ -234,10 +234,8 @@ export default function Showcase() {
             ),
           )}
           {typing && (
-            <div className="chat-msg is-bot chat-typing" aria-label="El copiloto está escribiendo">
-              <span />
-              <span />
-              <span />
+            <div className="chat-msg is-bot chat-typing" role="status">
+              <span className="text-shimmer">Revisando tu cuenta…</span>
             </div>
           )}
         </div>
