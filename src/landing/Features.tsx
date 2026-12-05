@@ -43,7 +43,7 @@ export default function Features() {
   const reg = REGULATORS[country]
 
   return (
-    <section className="features-section landing-wrap" aria-labelledby="features-heading">
+    <section id="cuidados" className="features-section landing-wrap" aria-labelledby="features-heading">
       <h2 id="features-heading" className="features-heading" data-reveal style={{ '--stagger': 0 } as CSSProperties}>
         Lo que cuida al cliente
       </h2>

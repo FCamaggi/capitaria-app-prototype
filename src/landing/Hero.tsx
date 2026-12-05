@@ -6,6 +6,14 @@ import { Chevron, Lockup } from '../shared/brand'
 const USD_CLP = INSTRUMENTS[0]
 const REPO_URL = 'https://github.com/FCamaggi/capitaria-app-prototype'
 
+// The four promises of the product; each one jumps to the part of the page that proves it.
+const PILLARS = [
+  { href: '#riesgo', title: 'Tu riesgo en pesos.', text: 'Antes de confirmar, no en lotes.' },
+  { href: '#copiloto', title: 'Un copiloto con IA.', text: 'Responde con los números de tu cuenta.' },
+  { href: '#cuidados', title: 'Avisos a tiempo.', text: 'Antes del margin call, con salidas claras.' },
+  { href: '#recorrido', title: 'Tu plata a la vista.', text: 'Depósitos y retiros por etapas.' },
+] as const
+
 export default function Hero() {
   const [riskClp, setRiskClp] = useState(20_000)
   const [amountInput, setAmountInput] = useState(formatClp(20_000))
@@ -34,19 +42,31 @@ export default function Hero() {
           <h1 className="hero-headline lines">
             <span className="line">
               <span data-line style={{ '--i': 0 } as CSSProperties}>
-                Arriesga en pesos,
+                Opera sabiendo
               </span>
             </span>
             <span className="line">
               <span data-line style={{ '--i': 1 } as CSSProperties}>
-                no en lotes.
+                dónde estás.
               </span>
             </span>
           </h1>
           <p className="hero-sentence" data-rise style={{ '--i': 1 } as CSSProperties}>
-            Una app para quien recién parte en CFDs: antes de confirmar una operación ves, en pesos, cuánto puedes perder.
+            Brújula te orienta en cada paso de tu cuenta de CFDs, desde la primera práctica hasta el retiro de tu plata.
           </p>
-          <a href="#/app" className="btn-action" data-rise style={{ '--i': 2 } as CSSProperties}>
+          <ul className="hero-pillars" data-rise style={{ '--i': 2 } as CSSProperties}>
+            {PILLARS.map((p) => (
+              <li key={p.href}>
+                <a href={p.href} className="hero-pillar">
+                  <Chevron height={14} className="cta-chevron" />
+                  <span>
+                    <strong>{p.title}</strong> {p.text}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="#/app" className="btn-action" data-rise style={{ '--i': 3 } as CSSProperties}>
             Abrir el prototipo
             <Chevron height={13} className="cta-chevron" />
           </a>
@@ -63,6 +83,9 @@ export default function Hero() {
           Ver el repositorio
         </a>
 
+        <p className="hero-try" id="riesgo">
+          Pruébalo: escribe cuánto arriesgarías y mira tu pérdida máxima en pesos.
+        </p>
         <section className="ticket-fragment" data-ui aria-label="Calculadora de riesgo USD/CLP">
           <div className="ticket-head">
             <h2 className="ticket-title">Comprar USD/CLP</h2>

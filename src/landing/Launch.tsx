@@ -1,17 +1,12 @@
 // Launch film: the 20-second brag video of the prototype, right after the hero.
-import { Chevron } from '../shared/brand'
-
 export default function Launch() {
   return (
     <section className="launch-section" aria-labelledby="launch-title">
       <div className="launch-head" data-reveal>
-        <p className="launch-eyebrow">
-          <Chevron height={14} />
-          En 20 segundos
-        </p>
         <h2 id="launch-title" className="launch-title">
           Mira Brújula en acción.
         </h2>
+        <p className="launch-sub">Veinte segundos con la app en uso.</p>
       </div>
       <div className="launch-frame" data-reveal>
         <video
