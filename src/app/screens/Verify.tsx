@@ -81,7 +81,7 @@ export function Verify() {
                 <Row label="Ocupación" value="Ingeniería civil" />
               </div>
               <Why text={`Lo pedimos porque ${doc.law} (KYC). No lo usamos para venderte nada.`} />
-              <Button block onClick={() => setStep(1)}>
+              <Button block next onClick={() => setStep(1)}>
                 Están bien
               </Button>
             </>
@@ -120,7 +120,7 @@ export function Verify() {
                 </p>
               )}
               {scan === 'read' ? (
-                <Button block onClick={() => setStep(2)}>
+                <Button block next onClick={() => setStep(2)}>
                   Continuar
                 </Button>
               ) : (
@@ -181,7 +181,7 @@ export function Verify() {
                   ? 'Ya puedes hacer tu primer depósito. Tu cuenta de práctica sigue disponible.'
                   : 'Suele tomar unos minutos. Mientras tanto, puedes seguir practicando.'}
               </p>
-              <Button block onClick={() => dispatch({ type: 'go', screen: state.identity === 'approved' ? 'deposit' : 'trade' })}>
+              <Button block next onClick={() => dispatch({ type: 'go', screen: state.identity === 'approved' ? 'deposit' : 'trade' })}>
                 {state.identity === 'approved' ? 'Hacer mi primer depósito' : 'Seguir practicando'}
               </Button>
               {state.identity === 'review' ? (

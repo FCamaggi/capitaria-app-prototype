@@ -2,7 +2,8 @@
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { formatClp } from '../../shared/format'
-import { Button, Icon, InstrumentBadge, Mark, Segmented, TopBar } from '../ui'
+import { Button, Icon, InstrumentBadge, Segmented, TopBar } from '../ui'
+import { Lockup } from '../../shared/brand'
 import { countryName, useStore, type Country } from '../store'
 
 const rise = (i: number) => ({
@@ -45,8 +46,7 @@ export function Welcome() {
   return (
     <div className="screen screen-welcome">
       <motion.div className="welcome-top" {...rise(0)}>
-        <Mark size={40} />
-        <span className="wordmark">Brújula</span>
+        <Lockup size="lg" />
       </motion.div>
       <div className="welcome-body">
         <motion.h1 className="display" {...rise(1)}>
@@ -59,7 +59,7 @@ export function Welcome() {
         </motion.p>
       </div>
       <motion.div className="welcome-actions" {...rise(4)}>
-        <Button block onClick={() => dispatch({ type: 'go', screen: 'signup' })}>
+        <Button block next onClick={() => dispatch({ type: 'go', screen: 'signup' })}>
           Crear cuenta de práctica
         </Button>
         <Button block variant="secondary" onClick={() => dispatch({ type: 'go', screen: 'trust' })}>
@@ -137,7 +137,7 @@ export function SignUp() {
             <Segmented label="País" options={COUNTRIES} value={country} onChange={setCountry} />
             <span className="field-hint">Define qué entidad te atiende y qué documentos se piden en {countryName(country)}.</span>
           </div>
-          <Button block type="submit" loading={creating} disabled={!nameOk}>
+          <Button block next type="submit" loading={creating} disabled={!nameOk}>
             {creating ? 'Creando tu cuenta…' : 'Crear cuenta de práctica'}
           </Button>
         </form>

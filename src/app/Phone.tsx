@@ -78,7 +78,7 @@ function ToastHost() {
 function Splash() {
   const [show, setShow] = useState(true)
   useEffect(() => {
-    const id = window.setTimeout(() => setShow(false), 550)
+    const id = window.setTimeout(() => setShow(false), 950)
     return () => window.clearTimeout(id)
   }, [])
   return (
@@ -86,7 +86,7 @@ function Splash() {
       {show && (
         <motion.div className="splash" exit={{ opacity: 0, transition: { duration: 0.22 } }} aria-hidden="true">
           <motion.span initial={{ scale: 0.86, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}>
-            <Mark size={64} />
+            <Mark size={72} animated />
           </motion.span>
         </motion.div>
       )}

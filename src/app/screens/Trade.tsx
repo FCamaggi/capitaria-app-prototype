@@ -201,7 +201,7 @@ function TradeTicket() {
           <span className="sticky-cta-label">Pérdida máxima si toca el stop</span>
           <AnimatedNumber value={q.maxLoss} format={formatClp} className="sticky-cta-value tone-loss" />
         </div>
-        <Button disabled={blocked} onClick={() => setPhase('review')}>
+        <Button next disabled={blocked} onClick={() => setPhase('review')}>
           Revisar {verb}
         </Button>
       </div>

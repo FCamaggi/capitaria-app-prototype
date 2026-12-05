@@ -1,4 +1,5 @@
 import { useState, type CSSProperties, type FormEvent } from 'react'
+import { Chevron } from '../shared/brand'
 
 type CountryCode = 'cl' | 'mx' | 'pe' | 'uy'
 
@@ -66,6 +67,7 @@ export default function Cta() {
 
           <button type="submit" className="cta-submit">
             Empezar a practicar
+            <Chevron height={13} className="cta-chevron" />
           </button>
         </form>
       </div>

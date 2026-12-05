@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { INSTRUMENTS, quoteFromRisk } from '../shared/risk'
 import { formatClp, formatNumber, parseClp } from '../shared/format'
+import { Chevron, Lockup } from '../shared/brand'
 
 const USD_CLP = INSTRUMENTS[0]
 const REPO_URL = 'https://github.com/FCamaggi/capitaria-app-prototype'
@@ -26,11 +27,7 @@ export default function Hero() {
     <header className="hero">
       <div className="hero-left">
         <a href="#/app" className="hero-brand" aria-label="Brújula, abrir el prototipo">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-            <polygon points="10,1 16,10 10,10 4,10" fill="var(--accent)" />
-            <polygon points="4,10 16,10 10,19" fill="var(--night-muted)" />
-          </svg>
-          <span>Brújula</span>
+          <Lockup />
         </a>
 
         <div className="hero-copy">
@@ -51,6 +48,7 @@ export default function Hero() {
           </p>
           <a href="#/app" className="btn-action" data-rise style={{ '--i': 2 } as CSSProperties}>
             Abrir el prototipo
+            <Chevron height={13} className="cta-chevron" />
           </a>
         </div>
       </div>
@@ -135,6 +133,7 @@ export default function Hero() {
             className="ticket-confirm"
           >
             Confirmar compra
+            <Chevron height={13} className="cta-chevron" />
           </a>
         </section>
       </div>

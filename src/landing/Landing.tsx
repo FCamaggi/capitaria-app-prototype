@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import './landing.css'
 import Hero from './Hero'
+import Launch from './Launch'
 import Showcase from './Showcase'
 import HowItWorks from './HowItWorks'
 import Features from './Features'
@@ -39,6 +40,7 @@ export default function Landing() {
   return (
     <main className="landing">
       <Hero />
+      <Launch />
       <Showcase />
       <HowItWorks />
       <Features />

@@ -41,6 +41,7 @@ import {
 import { AnimatePresence, animate, motion, useDragControls, useReducedMotion, type PanInfo } from 'motion/react'
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { Chevron } from '../shared/brand'
 import { useStore } from './store'
 
 const ICONS = {
@@ -88,15 +89,7 @@ export function Icon({ name, size = 22, label, strokeWidth = 1.75 }: { name: Ico
   return <Glyph size={size} strokeWidth={strokeWidth} aria-label={label} aria-hidden={label ? undefined : true} role={label ? 'img' : undefined} />
 }
 
-export function Mark({ size = 28 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="var(--night-2)" />
-      <path d="M16 5l4.5 11h-9z" fill="var(--accent)" />
-      <path d="M11.5 16h9L16 27z" fill="var(--night-ink)" opacity=".85" />
-    </svg>
-  )
-}
+export { Mark } from '../shared/brand'
 
 /** Illustrated avatar for the fictional executive: initials on a tinted disc, never a real person's photo. */
 export function Avatar({ size = 36, online = false }: { size?: number; online?: boolean }) {
@@ -105,7 +98,7 @@ export function Avatar({ size = 36, online = false }: { size?: number; online?: 
       <svg viewBox="0 0 40 40" width={size} height={size}>
         <circle cx="20" cy="20" r="20" fill="#2f4a3e" />
         <circle cx="20" cy="16" r="7" fill="#e9c9a8" />
-        <path d="M7 36c2.5-7 7-10 13-10s10.5 3 13 10" fill="#a1ffcb" />
+        <path d="M7 36c2.5-7 7-10 13-10s10.5 3 13 10" fill="#5d6b64" />
         <path d="M12.5 15c0-5 3.5-8 7.5-8s7.5 3 7.5 8c-1.5-2.5-4-4-7.5-4s-6 1.5-7.5 4z" fill="#3b2a20" />
       </svg>
       {online && <span className="avatar-dot" />}
@@ -226,12 +219,14 @@ export function Button({
   className = '',
   children,
   disabled,
+  next = false,
   ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; block?: boolean; loading?: boolean }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; block?: boolean; loading?: boolean; next?: boolean }) {
   return (
     <button className={`btn btn-${variant}${block ? ' btn-block' : ''} ${className}`} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
       {loading ? <span className="spinner" aria-hidden="true" /> : null}
       {children}
+      {next && !loading ? <Chevron height={13} className="btn-chevron" /> : null}
     </button>
   )
 }
