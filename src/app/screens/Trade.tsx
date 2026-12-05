@@ -103,7 +103,7 @@ function TradeTicket() {
 
         <div className="field">
           <span className="field-label">
-            <label htmlFor="risk-input">¿Cuánto estás dispuesto a perder?</label>
+            <label htmlFor="risk-input">Tu límite en pesos</label>
             <button type="button" className="help-chip" onClick={() => setExplain('lots')}>
               <Icon name="help" size={14} /> ¿Por qué no lotes?
             </button>
@@ -116,7 +116,7 @@ function TradeTicket() {
               value={riskText}
               onChange={(e) => setRiskText(e.target.value.replace(/[^\d.]/g, ''))}
               onBlur={() => setRiskText(risk > 0 ? formatNumber(risk) : '')}
-              aria-label="Monto máximo que estás dispuesto a perder, en pesos"
+              aria-label="Tu límite para esta operación, en pesos"
             />
           </span>
           <AmountSlider
@@ -124,7 +124,7 @@ function TradeTicket() {
             value={risk}
             onChange={(v) => setRiskText(formatNumber(v))}
             format={formatClp}
-            label="Elegir monto máximo a perder"
+            label="Elegir tu límite en pesos"
           />
         </div>
 
@@ -299,7 +299,7 @@ function ExplainSheet({
   const content: Record<ExplainTopic, { title: string; body: string; question: string }> = {
     lots: {
       title: '¿Por qué no te pedimos lotes?',
-      body: `Un lote de ${instrument.symbol} son ${formatNumber(instrument.contractSize)} ${instrument.unitLabel}. Es una medida de tamaño, no de riesgo: con el mismo lote puedes perder poco o mucho según dónde pongas el stop. Por eso escribes cuánto estás dispuesto a perder y calculamos el tamaño por ti.`,
+      body: `Un lote de ${instrument.symbol} son ${formatNumber(instrument.contractSize)} ${instrument.unitLabel}. Es una medida de tamaño, no de riesgo: con el mismo lote puedes perder poco o mucho según dónde pongas el stop. Por eso pones tu límite en pesos y calculamos el tamaño por ti.`,
       question: '¿Qué es un lote?',
     },
     margin: {

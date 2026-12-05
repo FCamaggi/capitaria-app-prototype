@@ -1,0 +1,235 @@
+/* Before/after comparison slider for the first Proof evidence card.
+   Uses tokens from src/shared/tokens.css; brand green (#43b649) is never used here. */
+
+.compare-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.compare-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: min(100%, 220px);
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.compare-label-before {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.compare-label-after {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.compare-slider {
+  position: relative;
+  width: min(100%, 220px);
+  aspect-ratio: 390 / 600;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: ew-resize;
+}
+
+.compare-slider .compare-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.compare-slider .compare-layer-before {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--compare-pos, 50%)) 0 0);
+}
+
+.compare-slider .compare-layer-after {
+  z-index: 1;
+}
+
+/* Generic lot-based order ticket (Before layer) */
+.compare-ticket {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px 18px 0 0;
+  background: var(--night-1);
+  color: var(--night-ink);
+  padding: 0.85rem 0.65rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-ticket-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--night-border);
+}
+
+.compare-ticket-kicker {
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--night-muted);
+}
+
+.compare-ticket-symbol {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--night-ink);
+}
+
+.compare-ticket-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.compare-ticket-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.42rem 0.5rem;
+  border-radius: 6px;
+  background: var(--night-2);
+  border: 1px solid var(--night-border);
+  font-size: 0.71875rem;
+  line-height: 1.25;
+}
+
+.compare-ticket-field.is-lot {
+  border-color: var(--night-border-strong);
+}
+
+.compare-ticket-key {
+  color: var(--night-muted);
+}
+
+.compare-ticket-val {
+  color: var(--night-ink);
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.compare-ticket-field.is-lot .compare-ticket-val {
+  font-weight: 600;
+}
+
+.compare-ticket-cta {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #2f6fed;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+/* Divider line clipped to the phone crop silhouette */
+.compare-divider-track {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--compare-pos, 50%);
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--night-ink);
+  box-shadow: 0 0 0 1px rgb(10 10 10 / 0.35);
+}
+
+/* Draggable & keyboard-accessible slider handle */
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: var(--compare-pos, 50%);
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--night-ink);
+  color: var(--night);
+  border: 1.5px solid rgb(10 10 10 / 0.2);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare-handle:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 3px;
+}
+
+.compare-handle svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Highlights list beneath the slider inside the card */
+.compare-highlights {
+  list-style: none;
+  margin: 0 -1.5rem;
+  padding: 1rem 1.5rem 1.35rem;
+  width: calc(100% + 3rem);
+  border-top: 1px solid rgb(10 10 10 / 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.compare-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.compare-highlight-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare-slider,
+  .compare-slider * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

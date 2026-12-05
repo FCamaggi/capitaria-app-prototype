@@ -1,4 +1,6 @@
 import type { CSSProperties } from 'react'
+import CompareSlider from './CompareSlider'
+import './proof-compare.css'
 
 const SOURCES = ['520 reseñas de MT5', 'ESMA', 'CMF', 'Plus500', 'eToro', 'XTB']
 
@@ -56,18 +58,22 @@ export default function Proof() {
               <p className="evidence-finding">{card.finding}</p>
               <h3 className="evidence-fix">{card.fix}</h3>
             </div>
-            <div className="evidence-shot-wrap">
-              <div className="phone-crop is-evidence">
-                <img
-                  src={card.image}
-                  width={370}
-                  height={824}
-                  alt={card.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
+            {idx === 0 ? (
+              <CompareSlider image={card.image} alt={card.alt} />
+            ) : (
+              <div className="evidence-shot-wrap">
+                <div className="phone-crop is-evidence">
+                  <img
+                    src={card.image}
+                    width={370}
+                    height={824}
+                    alt={card.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
-            </div>
+            )}
           </article>
         ))}
       </div>

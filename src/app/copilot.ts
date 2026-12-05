@@ -48,7 +48,7 @@ export function answer(question: string, view: AccountView, accountLabel: string
   }
   if (/lote/.test(q)) {
     return {
-      text: 'Un lote es una unidad de tamaño. En el dólar, un lote son 10.000 dólares. Por eso en Brújula no eliges lotes: escribes cuánto estás dispuesto a perder y la app calcula el tamaño por ti.',
+      text: 'Un lote es una unidad de tamaño. En el dólar, un lote son 10.000 dólares. Por eso en Brújula no eliges lotes: pones tu límite en pesos y la app calcula el tamaño por ti.',
     }
   }
   if (/(stop|cerraron|cerro)/.test(q)) {

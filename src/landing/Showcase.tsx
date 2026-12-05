@@ -1,6 +1,48 @@
-// Copilot section: a simulated chat that plays on its own when it enters the screen,
-// next to a plain explanation of what the integrated AI does and what it never does.
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+// Feature tab switcher (adapted from 21st.dev feature-11) beside a phone frame:
+// three product screens and the live animated Copilot chat demo.
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
+import './showcase.css'
+
+type TabId = 'trade' | 'alert' | 'copilot' | 'deposit'
+
+interface FeatureTab {
+  id: TabId
+  title: string
+  description: string
+  image?: string
+  alt?: string
+}
+
+const TABS: readonly FeatureTab[] = [
+  {
+    id: 'trade',
+    title: 'Orden en pesos',
+    description: 'Pones tu límite en pesos y la app calcula el tamaño.',
+    image: './landing/shot-trade.png',
+    alt: 'Pantalla de orden en pesos de Brújula: pones tu límite en pesos y la app calcula el tamaño de la operación.',
+  },
+  {
+    id: 'alert',
+    title: 'Alerta de margen',
+    description: 'Te avisa antes del margin call, con dos salidas claras.',
+    image: './landing/shot-alert.png',
+    alt: 'Alerta de margen en Brújula mostrando dos salidas claras antes del margin call: cerrar la mitad o revisar el stop loss.',
+  },
+  {
+    id: 'copilot',
+    title: 'Copiloto',
+    description:
+      'Brújula trae una IA integrada que lee tu cuenta: tu saldo, tu margen y tus operaciones. Te explica lo que pasa con palabras simples, en el momento en que lo necesitas.',
+  },
+  {
+    id: 'deposit',
+    title: 'Depósito',
+    description: 'Transfieres a tu propia cuenta, sin enviar comprobantes.',
+    image: './landing/shot-deposit.png',
+    alt: 'Pantalla de depósito en Brújula mostrando el estado de tu transferencia por etapas, sin enviar comprobantes.',
+  },
+] as const
 
 interface CopilotResponse {
   text: string
@@ -16,19 +58,20 @@ const SCRIPT = ['¿Qué es el margen?', '¿Compro dólares hoy?']
 const SUGGESTIONS = ['¿Por qué me cerraron la operación?', '¿Cuándo llega mi depósito?', '¿Qué es un lote?']
 const MAX_QUESTION = 140
 const WORD_MS = 45
+const EASE_OUT = [0.23, 1, 0.32, 1] as const
 
 function normalizeQuery(value: string): string {
   return value
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
 }
 
 function answerForQuery(raw: string): CopilotResponse {
   const q = normalizeQuery(raw)
   if (q.includes('lote')) {
     return {
-      text: 'Un lote es la unidad en que se mide una operación: 1 lote de USD/CLP son 10.000 dólares. Por eso en Brújula eliges cuánto estás dispuesto a perder y la app calcula los lotes por ti.',
+      text: 'Un lote es la unidad en que se mide una operación: 1 lote de USD/CLP son 10.000 dólares. Por eso en Brújula pones tu límite en pesos y la app calcula los lotes por ti.',
       showHandoff: false,
     }
   }
@@ -85,18 +128,23 @@ function StreamText({ text, stream }: { text: string; stream: boolean }) {
 }
 
 export default function Showcase() {
+  const [activeId, setActiveId] = useState<TabId>('copilot')
   const [messages, setMessages] = useState<Message[]>([])
   const [typing, setTyping] = useState(false)
   const [draft, setDraft] = useState('')
   const panelRef = useRef<HTMLDivElement | null>(null)
   const logRef = useRef<HTMLDivElement | null>(null)
+  const tablistRef = useRef<HTMLDivElement | null>(null)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const queue = useRef<string[]>([])
   const busy = useRef(false)
   const alive = useRef(true)
   const seq = useRef(0)
   const started = useRef(false)
 
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = Boolean(useReducedMotion())
+  const activeIndex = TABS.findIndex((t) => t.id === activeId)
+  const activeTab = TABS[activeIndex >= 0 ? activeIndex : 2]
 
   // Answers the queued questions one at a time: question, typing dots, streamed reply, optional handoff.
   const pump = useCallback(async () => {
@@ -113,8 +161,14 @@ export default function Showcase() {
         setTyping(false)
       }
       if (!alive.current) break
-      setMessages((m) => [...m, { id: seq.current++, role: 'bot', text: answer.text, stream: !reduced }])
-      if (!reduced) await sleep(answer.text.split(' ').length * WORD_MS + 300)
+      const msgId = seq.current++
+      setMessages((m) => [...m, { id: msgId, role: 'bot', text: answer.text, stream: !reduced }])
+      if (!reduced) {
+        await sleep(answer.text.split(' ').length * WORD_MS + 300)
+        if (alive.current) {
+          setMessages((m) => m.map((item) => (item.id === msgId && item.role === 'bot' ? { ...item, stream: false } : item)))
+        }
+      }
       if (answer.showHandoff && alive.current) {
         setMessages((m) => [...m, { id: seq.current++, role: 'handoff' }])
         if (!reduced) await sleep(500)
@@ -134,7 +188,7 @@ export default function Showcase() {
     [pump],
   )
 
-  // Play the scripted conversation once, when the chat itself enters the screen.
+  // Play the scripted conversation once, when the phone enters the screen.
   useEffect(() => {
     alive.current = true
     const el = panelRef.current
@@ -167,8 +221,10 @@ export default function Showcase() {
 
   // Keep the newest message in view inside the chat (while it streams), without moving the page.
   useEffect(() => {
+    if (activeId !== 'copilot') return
     const log = logRef.current
     if (!log) return
+    log.scrollTop = log.scrollHeight
     const id = window.setInterval(() => {
       log.scrollTop = log.scrollHeight
     }, 120)
@@ -177,7 +233,40 @@ export default function Showcase() {
       window.clearInterval(id)
       window.clearTimeout(stop)
     }
-  }, [messages.length, typing])
+  }, [messages.length, typing, activeId])
+
+  // Keep the active tab visible inside the mobile horizontal tab row without vertical scrolling.
+  useEffect(() => {
+    const list = tablistRef.current
+    const btn = tabRefs.current[activeIndex]
+    if (!list || !btn || list.scrollWidth <= list.clientWidth) return
+    const targetLeft = btn.offsetLeft - (list.clientWidth - btn.offsetWidth) / 2
+    list.scrollTo({ left: Math.max(0, targetLeft), behavior: reduced ? 'auto' : 'smooth' })
+  }, [activeIndex, reduced])
+
+  const selectTab = (idx: number, focusTab = false) => {
+    const next = TABS[idx]
+    if (!next) return
+    setActiveId(next.id)
+    if (focusTab) tabRefs.current[idx]?.focus()
+  }
+
+  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const isMobileRow = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+    let nextIdx: number | null = null
+    if (e.key === 'ArrowDown' || (isMobileRow && e.key === 'ArrowRight')) {
+      nextIdx = (idx + 1) % TABS.length
+    } else if (e.key === 'ArrowUp' || (isMobileRow && e.key === 'ArrowLeft')) {
+      nextIdx = (idx - 1 + TABS.length) % TABS.length
+    } else if (e.key === 'Home') {
+      nextIdx = 0
+    } else if (e.key === 'End') {
+      nextIdx = TABS.length - 1
+    }
+    if (nextIdx === null) return
+    e.preventDefault()
+    selectTab(nextIdx, true)
+  }
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -191,79 +280,154 @@ export default function Showcase() {
         <h2 id="copilot-title" className="copilot-title">
           Un copiloto que usa tus números.
         </h2>
-        <p className="copilot-lead">
-          Brújula trae una IA integrada que lee tu cuenta: tu saldo, tu margen y tus operaciones. Te explica lo que pasa con palabras simples, en el
-          momento en que lo necesitas.
+
+        <LayoutGroup id="showcase-tabs">
+          <div
+            ref={tablistRef}
+            className="showcase-tabs"
+            role="tablist"
+            aria-orientation="vertical"
+            aria-labelledby="copilot-title"
+          >
+            {TABS.map((tab, idx) => {
+              const isActive = tab.id === activeTab.id
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`showcase-tab-${tab.id}`}
+                  aria-selected={isActive}
+                  aria-controls="showcase-tabpanel"
+                  tabIndex={isActive ? 0 : -1}
+                  className={`showcase-tab${isActive ? ' is-active' : ''}`}
+                  onClick={() => selectTab(idx)}
+                  onKeyDown={(e) => onTabKeyDown(e, idx)}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId={reduced ? undefined : 'showcase-tab-indicator'}
+                      className="showcase-tab-indicator"
+                      aria-hidden="true"
+                      transition={reduced ? { duration: 0 } : { duration: 0.22, ease: EASE_OUT }}
+                    />
+                  )}
+                  <span className="showcase-tab-title">{tab.title}</span>
+                  <span className="showcase-tab-desc">{tab.description}</span>
+                </button>
+              )
+            })}
+          </div>
+        </LayoutGroup>
+
+        <p className="showcase-mobile-desc" aria-live="polite">
+          {activeTab.description}
         </p>
-        <ul className="copilot-rules">
-          <li>
-            <strong>Responde con tus datos.</strong> Calcula con tu saldo y tu operación abierta, no con ejemplos de manual.
-          </li>
-          <li>
-            <strong>No te dice qué comprar.</strong> Eso sería asesoría de inversión. Te muestra cuánto arriesgas antes de confirmar.
-          </li>
-          <li>
-            <strong>Te pasa con una persona.</strong> Si no sabe o lo pides, tu ejecutiva recibe el resumen y no repites nada.
-          </li>
-        </ul>
-        <p className="copilot-note">Simulación: las respuestas están escritas para el prototipo.</p>
       </div>
 
-      <div className="chat-panel" ref={panelRef} data-ui data-reveal style={{ '--stagger': 1 } as CSSProperties}>
-        <div className="chat-panel-head">
-          <span className="chat-panel-title">Copiloto</span>
-          <span className="chat-panel-sub">Usa tu cuenta de práctica</span>
+      <div className="showcase-stage" data-reveal style={{ '--stagger': 1 } as CSSProperties}>
+        <div className="lp-phone-frame" ref={panelRef}>
+          <div className="lp-phone-notch" aria-hidden="true" />
+          <div
+            id="showcase-tabpanel"
+            className="lp-phone-screen"
+            role="tabpanel"
+            aria-labelledby={`showcase-tab-${activeTab.id}`}
+            tabIndex={activeTab.id === 'copilot' ? undefined : 0}
+          >
+            <AnimatePresence initial={false}>
+              {activeTab.id === 'copilot' ? (
+                <motion.div
+                  key="copilot"
+                  className="showcase-pane"
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduced ? undefined : { opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.16, ease: EASE_OUT }}
+                >
+                  <div className="chat-panel" data-ui>
+                    <div className="chat-panel-head">
+                      <span className="chat-panel-title">Copiloto</span>
+                      <span className="chat-panel-sub">Usa tu cuenta de práctica</span>
+                    </div>
+                    <div className="chat-log" ref={logRef} role="log" aria-live="polite" aria-label="Conversación con el copiloto">
+                      {messages.map((m) =>
+                        m.role === 'user' ? (
+                          <div key={m.id} className="chat-msg is-user">
+                            <p className="chat-text">{m.text}</p>
+                          </div>
+                        ) : m.role === 'bot' ? (
+                          <div key={m.id} className="chat-msg is-bot">
+                            <StreamText text={m.text} stream={m.stream} />
+                          </div>
+                        ) : (
+                          <div key={m.id} className="chat-handoff">
+                            <span className="chat-handoff-name">Daniela Morales · ejecutiva</span>
+                            <span className="chat-handoff-text">
+                              Recibió un resumen de esta conversación. Te responde aquí mismo, normalmente en menos de 10 minutos.
+                            </span>
+                          </div>
+                        ),
+                      )}
+                      {typing && (
+                        <div className="chat-msg is-bot chat-typing" role="status">
+                          <span className="text-shimmer">Revisando tu cuenta…</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="chat-suggestions">
+                      {SUGGESTIONS.map((s) => (
+                        <button key={s} type="button" className="chat-chip" onClick={() => ask(s)}>
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                    <form className="chat-compose" onSubmit={submit}>
+                      <label htmlFor="copilot-input" className="visually-hidden">
+                        Escribe tu pregunta
+                      </label>
+                      <input
+                        id="copilot-input"
+                        className="chat-input"
+                        type="text"
+                        value={draft}
+                        maxLength={MAX_QUESTION}
+                        onChange={(e) => setDraft(e.target.value)}
+                        placeholder="Escribe tu duda"
+                        autoComplete="off"
+                      />
+                      <button type="submit" className="chat-send" disabled={!draft.trim()}>
+                        Enviar
+                      </button>
+                    </form>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={activeTab.id}
+                  className="showcase-pane"
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduced ? undefined : { opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.16, ease: EASE_OUT }}
+                >
+                  <img
+                    className="showcase-shot"
+                    src={activeTab.image}
+                    width={370}
+                    height={824}
+                    alt={activeTab.alt}
+                    decoding="async"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
-        <div className="chat-log" ref={logRef} role="log" aria-live="polite" aria-label="Conversación con el copiloto">
-          {messages.map((m) =>
-            m.role === 'user' ? (
-              <div key={m.id} className="chat-msg is-user">
-                <p className="chat-text">{m.text}</p>
-              </div>
-            ) : m.role === 'bot' ? (
-              <div key={m.id} className="chat-msg is-bot">
-                <StreamText text={m.text} stream={m.stream} />
-              </div>
-            ) : (
-              <div key={m.id} className="chat-handoff">
-                <span className="chat-handoff-name">Daniela Morales · ejecutiva</span>
-                <span className="chat-handoff-text">
-                  Recibió un resumen de esta conversación. Te responde aquí mismo, normalmente en menos de 10 minutos.
-                </span>
-              </div>
-            ),
-          )}
-          {typing && (
-            <div className="chat-msg is-bot chat-typing" role="status">
-              <span className="text-shimmer">Revisando tu cuenta…</span>
-            </div>
-          )}
-        </div>
-        <div className="chat-suggestions">
-          {SUGGESTIONS.map((s) => (
-            <button key={s} type="button" className="chat-chip" onClick={() => ask(s)}>
-              {s}
-            </button>
-          ))}
-        </div>
-        <form className="chat-compose" onSubmit={submit}>
-          <label htmlFor="copilot-input" className="visually-hidden">
-            Escribe tu pregunta
-          </label>
-          <input
-            id="copilot-input"
-            className="chat-input"
-            type="text"
-            value={draft}
-            maxLength={MAX_QUESTION}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder="Escribe tu duda"
-            autoComplete="off"
-          />
-          <button type="submit" className="chat-send" disabled={!draft.trim()}>
-            Enviar
-          </button>
-        </form>
+        <p className="copilot-note">Simulación: las respuestas están escritas para el prototipo.</p>
       </div>
     </section>
   )

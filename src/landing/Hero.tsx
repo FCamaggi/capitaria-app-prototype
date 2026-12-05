@@ -94,7 +94,7 @@ export default function Hero() {
 
           <div className="ticket-field">
             <label htmlFor="hero-risk-amount" className="ticket-label">
-              ¿Cuánto estás dispuesto a perder?
+              Tu límite en pesos
             </label>
             <input
               id="hero-risk-amount"

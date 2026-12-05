@@ -55,7 +55,7 @@ export function Welcome() {
         <RiskPreview />
         <motion.p className="lead" {...rise(3)}>
           {state.country === 'cl' ? 'Practica con $500.000 simulados' : 'Practica con saldo simulado'}, verifica tu identidad cuando quieras depositar y ve
-          siempre, en pesos, cuánto puedes perder.
+          siempre tu límite en pesos antes de operar.
         </motion.p>
       </div>
       <motion.div className="welcome-actions" {...rise(4)}>

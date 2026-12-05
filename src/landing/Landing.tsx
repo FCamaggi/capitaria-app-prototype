@@ -1,13 +1,16 @@
-// On this page, the amount in pesos a beginner is willing to lose becomes the control that drives the hero.
+// On this page, the beginner's limit in pesos becomes the control that drives the hero.
 // The live thing: type how much money you would risk and watch lots, margin, spread cost and maximum loss update.
 import { useEffect } from 'react'
 import './landing.css'
 import Hero from './Hero'
+import Versus from './Versus'
 import Launch from './Launch'
 import Showcase from './Showcase'
 import HowItWorks from './HowItWorks'
 import Features from './Features'
+import Stats from './Stats'
 import Proof from './Proof'
+import Faq from './Faq'
 import Cta from './Cta'
 import Footer from './Footer'
 
@@ -40,11 +43,14 @@ export default function Landing() {
   return (
     <main className="landing">
       <Hero />
+      <Versus />
       <Launch />
       <Showcase />
       <HowItWorks />
       <Features />
+      <Stats />
       <Proof />
+      <Faq />
       <Cta />
       <Footer />
     </main>

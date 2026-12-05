@@ -1,0 +1,124 @@
+.versus {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+.versus-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+.versus-title {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2rem, 2.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.versus-switch {
+  display: none;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+.versus-switch button {
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.versus-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.versus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--surface-2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.versus-col {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.versus-col + .versus-col {
+  border-left: 1px solid var(--surface-2);
+}
+.versus-col.is-lots {
+  background: var(--surface);
+  color: var(--muted);
+}
+.versus-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.is-pesos .versus-label {
+  color: var(--ink);
+}
+.versus-col ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.versus-col li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.35;
+}
+.is-lots li {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+}
+.is-pesos li {
+  color: var(--ink);
+  font-weight: 500;
+}
+.versus-mark {
+  flex: none;
+  transform: translateY(2px);
+}
+.versus-strip {
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.versus-strip strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 767px) {
+  .versus-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .versus-switch {
+    display: inline-flex;
+  }
+  .versus-grid {
+    grid-template-columns: 1fr;
+  }
+  .versus-col + .versus-col {
+    border-left: 0;
+  }
+  .versus-grid[data-side='pesos'] .is-lots,
+  .versus-grid[data-side='lots'] .is-pesos {
+    display: none;
+  }
+}

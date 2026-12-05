@@ -1,0 +1,250 @@
+/* Vertical scroll-driven timeline for the HowItWorks section.
+   Uses shared tokens from src/shared/tokens.css. Brand green stays reserved for the Chevron mark. */
+
+.how-timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.how-timeline-box {
+  --how-circle: 2.75rem;
+  --how-line-w: 2px;
+  --how-gap: 1.75rem;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
+.how-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--how-gap);
+}
+
+.how-line-track {
+  position: absolute;
+  top: calc(var(--how-circle) / 2);
+  left: calc((var(--how-circle) - var(--how-line-w)) / 2);
+  width: var(--how-line-w);
+  height: calc(100% - var(--how-circle));
+  background: rgb(10 10 10 / 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.how-line-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.how-line-fill.is-complete {
+  transform: scaleY(1);
+  will-change: auto;
+}
+
+.how-step {
+  position: relative;
+  min-width: 0;
+}
+
+.how-step-btn {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  display: grid;
+  grid-template-columns: var(--how-circle) minmax(0, 1fr);
+  column-gap: 1.125rem;
+  align-items: start;
+  cursor: pointer;
+}
+
+.how-step-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+.how-circle {
+  position: relative;
+  z-index: 1;
+  width: var(--how-circle);
+  height: var(--how-circle);
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid rgb(10 10 10 / 0.18);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.how-step.is-active .how-circle {
+  border-width: 2px;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.how-step.is-current .how-circle {
+  background: var(--ink);
+  border-width: 2px;
+  border-color: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 0 0 4px rgb(10 10 10 / 0.1);
+}
+
+.how-step-btn:active .how-circle {
+  transform: scale(0.95);
+}
+
+.how-step-content {
+  min-width: 0;
+  padding-top: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.how-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6rem;
+  row-gap: 0.1rem;
+}
+
+.how-step-name {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  opacity: 0.72;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.how-step-clause {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--muted);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.how-step-detail {
+  display: block;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 44ch;
+  overflow-wrap: break-word;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.how-step.is-active .how-step-name,
+.how-step.is-current .how-step-name {
+  opacity: 1;
+}
+
+.how-step.is-active .how-step-clause,
+.how-step.is-current .how-step-clause,
+.how-step.is-active .how-step-detail,
+.how-step.is-current .how-step-detail {
+  color: var(--ink);
+}
+
+.how-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease;
+}
+
+.how-cta:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .how-step:not(.is-current) .how-step-btn:hover .how-circle {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .how-step:not(.is-current) .how-step-btn:hover .how-step-name {
+    opacity: 1;
+  }
+
+  .how-cta:hover {
+    background: var(--night-2);
+  }
+
+  .how-cta:hover .cta-chevron {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 480px) {
+  .how-timeline-box {
+    --how-circle: 2.5rem;
+    --how-gap: 1.5rem;
+  }
+
+  .how-step-btn {
+    column-gap: 0.875rem;
+  }
+
+  .how-step-content {
+    padding-top: 0.1rem;
+  }
+
+  .how-step-detail {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-line-fill {
+    transform: scaleY(1);
+    will-change: auto;
+  }
+
+  .how-circle,
+  .how-step-name,
+  .how-step-clause,
+  .how-step-detail,
+  .how-cta {
+    transition: none;
+  }
+}

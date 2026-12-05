@@ -35,7 +35,7 @@ const BEATS: Beat[] = [
   {
     title: 'Orden en pesos',
     hypothesis: 'P1',
-    cue: 'Escribe cuánto estás dispuesto a perder y arrastra la línea roja: la pérdida máxima cambia antes de confirmar.',
+    cue: 'Pon tu límite en pesos y arrastra la línea roja: la pérdida máxima cambia antes de confirmar.',
     run: (d) => {
       d({ type: 'preset', preset: 'start' })
       d({ type: 'patch', patch: { symbol: 'USD/CLP' } })

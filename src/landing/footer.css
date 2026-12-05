@@ -1,0 +1,177 @@
+/* Large-name footer for section 7 (Footer), adapted from 21st.dev/@arihantcodes_1f7b8c4d/large-name-footer.
+   Uses shared tokens from src/shared/tokens.css; brand green appears only on the upward chevron above "u". */
+
+.footer-section {
+  background: var(--bg);
+  color: var(--ink);
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: 0;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.footer-challenge {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.footer-disclaimer {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.footer-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  justify-self: end;
+  width: min(100%, 420px);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.footer-col-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.footer-col-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+}
+
+.footer-col-list a {
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-col-list a:hover {
+    color: var(--ink);
+  }
+}
+
+.footer-wordmark-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding-top: clamp(0.65rem, 2vw, 1.5rem);
+  display: flex;
+  justify-content: center;
+}
+
+.footer-wordmark {
+  margin: 0;
+  margin-bottom: -0.04em;
+  font-size: clamp(4.5rem, 25.5vw, 24.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.footer-u-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.footer-top-btn {
+  position: absolute;
+  left: 52%;
+  top: 0.03em;
+  transform: translateX(-50%);
+  width: 0.34em;
+  height: 0.22em;
+  min-width: 28px;
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.footer-top-btn:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-top-btn:hover {
+    transform: translateX(-50%) translateY(-0.03em);
+  }
+}
+
+.footer-top-chevron {
+  height: 0.26em;
+  width: calc(0.26em * 116.4 / 217.6);
+  transform: rotate(-90deg);
+  transform-origin: center;
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .footer-section {
+    padding-top: 3rem;
+    padding-bottom: 0;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-cols {
+    justify-self: start;
+    width: 100%;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-cols {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

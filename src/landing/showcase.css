@@ -1,0 +1,290 @@
+/* Feature tab switcher styles for src/landing/Showcase.tsx.
+   Uses tokens from src/shared/tokens.css. Brand green stays reserved for the chevron shape. */
+
+.showcase-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.showcase-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 1rem 1.25rem 1rem 1.45rem;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.showcase-tab:active {
+  transform: scale(0.99);
+}
+
+.showcase-tab.is-active {
+  background: var(--surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showcase-tab:not(.is-active):hover {
+    background: color-mix(in oklab, var(--surface) 60%, transparent);
+  }
+}
+
+.showcase-tab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.showcase-tab-indicator {
+  position: absolute;
+  left: 0.45rem;
+  top: 0.85rem;
+  bottom: 0.85rem;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.showcase-tab-title {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--muted);
+  transition: color var(--dur-fast) ease;
+}
+
+.showcase-tab.is-active .showcase-tab-title {
+  color: var(--ink);
+}
+
+.showcase-tab-desc {
+  font-size: 0.96875rem;
+  line-height: 1.48;
+  color: var(--muted);
+  max-width: 44ch;
+  transition: color var(--dur-fast) ease;
+}
+
+.showcase-tab.is-active .showcase-tab-desc {
+  color: var(--ink);
+}
+
+.showcase-mobile-desc {
+  display: none;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.showcase-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.showcase-stage .copilot-note {
+  text-align: center;
+}
+
+.showcase .lp-phone-frame {
+  width: min(100%, 352px);
+  height: auto;
+  aspect-ratio: 370 / 824;
+  border-radius: 44px;
+  padding: 10px;
+}
+
+.showcase .lp-phone-notch {
+  top: 10px;
+  width: 84px;
+  height: 18px;
+}
+
+.showcase .lp-phone-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 34px;
+}
+
+.showcase-pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.showcase .chat-panel {
+  grid-column: auto;
+  justify-self: stretch;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  padding: 2.15rem 0.9rem 0.9rem;
+}
+
+.showcase .chat-panel-head {
+  padding: 0.2rem 0.25rem 0.75rem;
+}
+
+.showcase .chat-msg {
+  padding: 0.65rem 0.85rem;
+  border-radius: 18px;
+}
+
+.showcase .chat-text {
+  font-size: 0.9rem;
+  line-height: 1.42;
+}
+
+.showcase .chat-chip {
+  min-height: 36px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8125rem;
+}
+
+.showcase .chat-input {
+  min-height: 44px;
+  padding: 0 0.95rem;
+  font-size: 1rem;
+}
+
+.showcase .chat-send {
+  min-height: 44px;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 768px) {
+  .showcase .copilot-copy {
+    grid-column: 1 / 7;
+    min-width: 0;
+    max-width: 38rem;
+    gap: 2rem;
+  }
+
+  .showcase-stage {
+    grid-column: 7 / 13;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 767px) {
+  .showcase.copilot-section {
+    row-gap: 1.5rem;
+    padding-block: clamp(3.5rem, 8vw, 5rem);
+  }
+
+  .showcase .copilot-copy {
+    grid-column: 1 / -1;
+    min-width: 0;
+    max-width: none;
+    gap: 1.15rem;
+  }
+
+  .showcase-tabs {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 4px 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .showcase-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .showcase-tab {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    justify-content: center;
+  }
+
+  .showcase-tab.is-active {
+    background: var(--ink);
+  }
+
+  .showcase-tab-indicator {
+    display: none;
+  }
+
+  .showcase-tab-title {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .showcase-tab.is-active .showcase-tab-title {
+    color: #ffffff;
+  }
+
+  .showcase-tab-desc {
+    display: none;
+  }
+
+  .showcase-mobile-desc {
+    display: block;
+  }
+
+  .showcase-stage {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+  }
+
+  .showcase .lp-phone-frame {
+    width: min(100%, 320px);
+    height: auto;
+    border-radius: 38px;
+    padding: 8px;
+  }
+
+  .showcase .lp-phone-notch {
+    top: 8px;
+    width: 72px;
+    height: 15px;
+  }
+
+  .showcase .lp-phone-screen {
+    border-radius: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-tab,
+  .showcase-tab-title,
+  .showcase-tab-desc {
+    transition: none;
+  }
+
+  .showcase-tab:active {
+    transform: none;
+  }
+}

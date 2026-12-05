@@ -1,0 +1,81 @@
+.stats {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+.stats-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--surface-2);
+}
+.stats-figure {
+  margin: 0;
+  font-size: clamp(4rem, 9vw, 8.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stats-caption {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.stats-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  background: var(--night);
+  overflow: hidden;
+}
+.stats-ring {
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 0 0 28px rgb(255 255 255 / 0.03), 0 0 0 56px rgb(255 255 255 / 0.02);
+}
+.stats-needle {
+  position: relative;
+  height: 46%;
+  width: auto;
+  transform: rotate(-90deg);
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+}
+.stats-row div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+.stats-row dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.stats-row dd {
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .stats-top {
+    grid-template-columns: 1fr;
+  }
+  .stats-dial {
+    display: none;
+  }
+}

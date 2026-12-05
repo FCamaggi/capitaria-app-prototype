@@ -1,0 +1,163 @@
+/* Comparison cards for section 6 (Cta), adapted from 21st.dev/@olewandowski1/comparison-2.
+   Uses shared tokens from src/shared/tokens.css; brand green stays reserved for the chevron. */
+
+.cta-section {
+  row-gap: clamp(2rem, 4vw, 3.25rem);
+  align-items: start;
+  align-content: center;
+}
+
+.cta-left {
+  grid-column: 1 / -1;
+  align-self: start;
+  padding-bottom: 0;
+}
+
+.cta-compare {
+  grid-column: 1 / 8;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.cta-right {
+  grid-column: 8 / 13;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.compare-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  min-width: 0;
+}
+
+.compare-card.is-brujula {
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 0 20px 48px -18px rgb(10 10 10 / 0.16);
+}
+
+.compare-card.is-other {
+  background: rgb(255 255 255 / 0.55);
+  color: var(--ink);
+  border: 1px solid rgb(10 10 10 / 0.12);
+}
+
+.compare-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.compare-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.compare-card.is-other .compare-title {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.compare-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.compare-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.compare-card.is-other .compare-item {
+  color: var(--muted);
+}
+
+.compare-icon {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
+.compare-card.is-brujula .compare-icon {
+  color: var(--ink);
+}
+
+.compare-card.is-other .compare-icon {
+  color: var(--muted);
+}
+
+.compare-cta {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--field-2);
+  color: var(--field-2-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease;
+}
+
+.compare-cta:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .compare-cta:hover {
+    background: #111111;
+  }
+
+  .compare-cta:hover .cta-chevron {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 1119px) {
+  .cta-compare {
+    grid-column: 1 / -1;
+  }
+
+  .cta-right {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .cta-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .compare-card {
+    padding: 1.25rem;
+  }
+}

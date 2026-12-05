@@ -49,7 +49,7 @@ export const SCREENS: ScreenMeta[] = [
     stage: 'Etapa 6 · Primera operación',
     hypothesis: 'P1',
     frictions: 'F11 · F12 · F15',
-    proves: 'El cliente escribe cuánto está dispuesto a perder; la app calcula lotes, margen, spread y pérdida máxima. El stop loss se arrastra en el gráfico.',
+    proves: 'El cliente pone su límite en pesos; la app calcula lotes, margen, spread y pérdida máxima. El stop loss se arrastra en el gráfico.',
   },
   {
     id: 'position',
