@@ -2,6 +2,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { countryName, useStore, type Country } from '../store'
+import { Stepper } from '../controls'
 import { AlertCard, Button, Icon, Row, SimTag, SuccessCheck, TopBar } from '../ui'
 
 const DOCS: Record<Country, { doc: string; idLabel: string; idValue: string; law: string }> = {
@@ -48,14 +49,14 @@ export function Verify() {
       <TopBar title="Verificar identidad" action={<SimTag />} />
       {step < 3 && (
         <div className="screen-pad stack-sm">
-          <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1} aria-label={`Paso ${step + 1} de 3`}>
-            {[0, 1, 2].map((i) => (
-              <span key={i} className={`progress-seg${i <= step ? ' is-on' : ''}`} />
-            ))}
-          </div>
-          <p className="body-muted">
-            Paso {step + 1} de 3 · {titles[step]}
-          </p>
+          <Stepper
+            current={step}
+            steps={[
+              { label: titles[0], icon: 'user' },
+              { label: titles[1], icon: 'id' },
+              { label: titles[2], icon: 'person' },
+            ]}
+          />
         </div>
       )}
 

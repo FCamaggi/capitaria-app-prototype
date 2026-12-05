@@ -4,10 +4,12 @@ import { useEffect, useState } from 'react'
 import { formatClp, formatNumber, parseClp } from '../../shared/format'
 import { decimalsOf, INSTRUMENTS, instrumentBySymbol, quoteFromRisk, type Instrument, type Side, type Timeframe } from '../../shared/risk'
 import { Chart } from '../Chart'
+import { AmountSlider, HoldButton } from '../controls'
 import { accountView, livePrice, positionPnl, useStore } from '../store'
 import { AlertCard, AnimatedNumber, Button, Icon, InstrumentBadge, Row, Segmented, Sheet, SimTag, SuccessCheck, TopBar } from '../ui'
 
-const QUICK = [10_000, 20_000, 50_000]
+// Risk stops on the slider: evenly spaced on the track, denser where beginners start.
+const RISK_STOPS = [5_000, 10_000, 15_000, 20_000, 30_000, 50_000, 75_000, 100_000]
 const TF_OPTIONS: { value: Timeframe; label: string }[] = [
   { value: '1H', label: '1H' },
   { value: '1D', label: '1D' },
@@ -117,13 +119,13 @@ function TradeTicket() {
               aria-label="Monto máximo que estás dispuesto a perder, en pesos"
             />
           </span>
-          <span className="quick">
-            {QUICK.map((v) => (
-              <button type="button" key={v} className={`chip${risk === v ? ' is-on' : ''}`} onClick={() => setRiskText(formatNumber(v))}>
-                {formatClp(v)}
-              </button>
-            ))}
-          </span>
+          <AmountSlider
+            stops={RISK_STOPS}
+            value={risk}
+            onChange={(v) => setRiskText(formatNumber(v))}
+            format={formatClp}
+            label="Elegir monto máximo a perder"
+          />
         </div>
 
         {closed && (
@@ -231,9 +233,16 @@ function TradeTicket() {
                 <Row label="Margen reservado" value={formatClp(q.margin)} />
                 <Row label="Spread" value={formatClp(q.spreadCost)} />
               </div>
-              <Button block onClick={confirm} loading={phase === 'sending'}>
-                {phase === 'sending' ? 'Enviando orden…' : `Confirmar ${verb}`}
-              </Button>
+              {/* Real money asks for a deliberate hold; practice confirms with a tap. */}
+              {state.account === 'real' && phase === 'review' ? (
+                <HoldButton onComplete={confirm} hint="Mantén apretado para confirmar: es plata real">
+                  Mantén para confirmar {verb}
+                </HoldButton>
+              ) : (
+                <Button block onClick={confirm} loading={phase === 'sending'}>
+                  {phase === 'sending' ? 'Enviando orden…' : `Confirmar ${verb}`}
+                </Button>
+              )}
               <p className="fineprint">Orden simulada: no se envía a ningún mercado.</p>
             </motion.div>
           )}

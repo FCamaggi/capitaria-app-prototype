@@ -19,7 +19,7 @@ reference and translated:
 
 | Source | Access | Use it for |
 |---|---|---|
-| 21st.dev | MCP `21st` (`search`, `get_component`; free tier allows a few fetches a day) | First look for any screen or section: broad catalog with thumbnails |
+| 21st.dev | MCP `21st` (`search` is free; `get_component` allows 2 fetches a day on the free tier, so fetch only complex pieces and build simple ones from the thumbnail) | First look for any screen or section: broad catalog with thumbnails |
 | Magic UI | registry `@magicui` via MCP `shadcn` | Landing motion: number ticker, marquee, bento, device mockups |
 | Cult UI (MIT) | registry `@cult-ui` via MCP `shadcn` | Tactile app micro-interactions: buttons, cards, text reveals |
 | Componentry | registry `@componentry` via MCP `shadcn` | One-off landing effects only; many use WebGL, too heavy for the phone mock |
@@ -42,6 +42,10 @@ reference and translated:
 |---|---|---|
 | Text shimmer | Loading UI `@loading-ui/text-shimmer` | `.text-shimmer` in `src/shared/tokens.css`; copilot "thinking" state in `src/app/screens/Copilot.tsx` and `src/landing/Showcase.tsx` |
 | Marquee | Magic UI `@magicui/marquee` | Sources strip in `src/landing/Proof.tsx` |
+| Amount slider | 21st [amount-slider](https://21st.dev/@serafimcloud/components/amount-slider) | `AmountSlider` in `src/app/controls.tsx`; risk picker in `Trade.tsx` (native range input instead of Radix) |
+| Hold to confirm | 21st [motion-hold-to-confirm](https://21st.dev/@motiondotdev/components/motion-hold-to-confirm) | `HoldButton` in `src/app/controls.tsx`; real-account confirm in `Trade.tsx` (adds callback and keyboard hold) |
+| Stepper | 21st [stepper-03](https://21st.dev/@shadcnspace/components/stepper-03), from its thumbnail | `Stepper` in `src/app/controls.tsx`; `Verify.tsx` |
+| Bento lattice | 21st [feature-10](https://21st.dev/@mohammadshehadeh/components/feature-10), from its thumbnail | `.features-grid` in `src/landing/landing.css` |
 
 Reviewed and skipped: Cult UI `rolling-number` (the existing `AnimatedNumber` in
 `src/app/ui.tsx` already handles reduced motion and gain/loss flashes), Magic UI

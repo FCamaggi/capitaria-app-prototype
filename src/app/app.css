@@ -710,10 +710,6 @@
 .money-input:focus-within {
   box-shadow: inset 0 -2px 0 var(--accent);
 }
-.quick {
-  display: flex;
-  gap: 8px;
-}
 
 .segmented {
   position: relative;
@@ -1077,20 +1073,6 @@
 }
 
 /* ---------- Verification ---------- */
-.progress {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.progress-seg {
-  height: 4px;
-  border-radius: 999px;
-  background: var(--night-2);
-  transition: background-color var(--dur-base) var(--ease-out);
-}
-.progress-seg.is-on {
-  background: var(--accent);
-}
 .scan {
   position: relative;
   display: grid;
@@ -2619,4 +2601,174 @@
 }
 .btn:disabled .btn-chevron {
   opacity: 0.5;
+}
+
+/* Amount slider (adapted from 21st.dev amount-slider): canvas grid track, native range on top. */
+.amount-slider {
+  display: grid;
+  gap: 6px;
+}
+.amount-track {
+  position: relative;
+  height: 36px;
+  border-radius: var(--r-md, 12px);
+  background: var(--night-2);
+  color: var(--accent);
+}
+.amount-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.amount-tick {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--night-ink);
+  opacity: 0.3;
+  transform: translate(-50%, -50%);
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+.amount-tick.is-on {
+  opacity: 1;
+}
+.amount-thumb {
+  position: absolute;
+  top: -2px;
+  width: 24px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--night-ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  transition: left 180ms var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+.amount-input {
+  position: absolute;
+  inset: -4px 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.amount-input:active {
+  cursor: grabbing;
+}
+.amount-track:has(.amount-input:focus-visible) .amount-thumb {
+  box-shadow: 0 0 0 3px var(--night), 0 0 0 5px var(--night-ink);
+}
+.amount-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--night-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hold to confirm (adapted from 21st.dev / motion.dev): a fill sweeps while held. */
+.hold {
+  display: grid;
+  gap: 8px;
+}
+.hold-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+.hold-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--night-ink);
+  z-index: -1;
+}
+.hold-label {
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.hold-hint {
+  text-align: center;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.hold-hint.is-holding {
+  color: var(--night-ink);
+}
+
+/* Stepper (adapted from 21st.dev stepper-03): dots on a line that fills with a spring. */
+.stepper {
+  position: relative;
+  padding-top: 2px;
+}
+.stepper-line {
+  position: absolute;
+  top: 18px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--night-2);
+  overflow: hidden;
+}
+.stepper-line-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+}
+.stepper-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stepper-step {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.stepper-dot {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--night-1);
+  border: 1.5px solid var(--night-3);
+  color: var(--night-muted);
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+.stepper-dot > span {
+  display: grid;
+}
+.is-current .stepper-dot {
+  border-color: var(--accent);
+  color: var(--night-ink);
+  box-shadow: 0 0 0 4px rgb(245 245 245 / 0.08);
+}
+.is-done .stepper-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.stepper-label {
+  font-size: 0.75rem;
+  color: var(--night-muted);
+}
+.is-current .stepper-label {
+  color: var(--night-ink);
+  font-weight: 500;
 }

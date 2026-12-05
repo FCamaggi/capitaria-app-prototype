@@ -50,7 +50,7 @@ export default function Features() {
 
       <div className="features-grid">
         {/* 1. Text top, fragment bottom */}
-        <article className="feature-cell" data-reveal style={{ '--stagger': 0 } as CSSProperties}>
+        <article className="feature-cell is-wide" data-reveal style={{ '--stagger': 0 } as CSSProperties}>
           <div className="feature-text">
             <h3 className="feature-title">Alerta antes del margin call</h3>
             <p className="feature-desc">
@@ -212,7 +212,7 @@ export default function Features() {
         </article>
 
         {/* 6. Reversed: fragment top, text bottom */}
-        <article className="feature-cell" data-reveal style={{ '--stagger': 2 } as CSSProperties}>
+        <article className="feature-cell is-wide" data-reveal style={{ '--stagger': 2 } as CSSProperties}>
           <div className="feature-text">
             <h3 className="feature-title">Depositar sin enviar comprobantes</h3>
             <p className="feature-desc">

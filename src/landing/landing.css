@@ -880,10 +880,42 @@
   color: var(--ink);
 }
 
+/* Bento on a hairline lattice (layout from 21st.dev feature-10): cells are separated by
+   1px of the surface-2 tone; the alert and the deposit cells take two columns. */
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.feature-cell.is-wide {
+  grid-column: span 2;
+}
+/* Wide cells read side by side: copy on the left, the product fragment on the right. */
+.feature-cell.is-wide {
+  flex-direction: row;
+  align-items: stretch;
+}
+.feature-cell.is-wide .feature-text {
+  flex: 0 0 42%;
+}
+.feature-cell.is-wide .feature-ui-dock {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.feature-cell.is-wide .feature-ui-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 16px;
+  padding: 1.5rem;
+  gap: 0.9rem;
+  font-size: 0.9375rem;
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
 }
 
 .feature-cell {
@@ -1008,12 +1040,32 @@
   .features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .feature-cell.is-wide {
+    flex-direction: column;
+  }
+  .feature-cell.is-wide .feature-text {
+    flex: none;
+  }
+  .feature-cell.is-wide .feature-ui-dock {
+    flex: none;
+    justify-content: flex-end;
+    padding: 1.25rem 0 0 1.5rem;
+  }
+  .feature-cell.is-wide .feature-ui-card {
+    width: 94%;
+    max-width: none;
+    border-radius: 10px 0 0 0;
+    padding: 1rem 1.15rem;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 767px) {
   .features-grid {
     grid-template-columns: 1fr;
-    gap: 6px;
+  }
+  .feature-cell.is-wide {
+    grid-column: auto;
   }
 
   .feature-cell {
