@@ -1,13 +1,22 @@
 import { useState, type CSSProperties, type FormEvent } from 'react'
 
+type CountryCode = 'cl' | 'mx' | 'pe' | 'uy'
+
+const COUNTRIES: ReadonlyArray<{ code: CountryCode; label: string }> = [
+  { code: 'cl', label: 'Chile' },
+  { code: 'mx', label: 'México' },
+  { code: 'pe', label: 'Perú' },
+  { code: 'uy', label: 'Uruguay' },
+]
+
 export default function Cta() {
   const [name, setName] = useState('Camila')
-  const [country, setCountry] = useState<'cl' | 'mx'>('cl')
+  const [country, setCountry] = useState<CountryCode>('cl')
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     const cleanName = name.trim() || 'Camila'
-    window.location.hash = `#/app?name=${encodeURIComponent(cleanName)}&country=${country}`
+    window.location.hash = `#/app?name=${encodeURIComponent(cleanName)}&country=${country}&screen=home`
   }
 
   return (
@@ -41,22 +50,17 @@ export default function Cta() {
           <div className="cta-field">
             <label id="cta-country-label">País</label>
             <div className="cta-segment" role="group" aria-labelledby="cta-country-label">
-              <button
-                type="button"
-                className={country === 'cl' ? 'is-active' : ''}
-                onClick={() => setCountry('cl')}
-                aria-pressed={country === 'cl'}
-              >
-                Chile
-              </button>
-              <button
-                type="button"
-                className={country === 'mx' ? 'is-active' : ''}
-                onClick={() => setCountry('mx')}
-                aria-pressed={country === 'mx'}
-              >
-                México
-              </button>
+              {COUNTRIES.map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  className={country === item.code ? 'is-active' : ''}
+                  onClick={() => setCountry(item.code)}
+                  aria-pressed={country === item.code}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
           </div>
 

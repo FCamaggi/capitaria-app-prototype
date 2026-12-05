@@ -1,4 +1,5 @@
 // Stage 7: weekly habits journal, numbers without judgement (hypothesis P4).
+import { motion } from 'motion/react'
 import { useState } from 'react'
 import { formatClp } from '../../shared/format'
 import { Icon, Row, SimTag, TopBar } from '../ui'
@@ -26,7 +27,7 @@ export function Journal() {
               <span>3 h 24 min</span>
             </div>
             <div className="hbar-track">
-              <div className="hbar-fill is-loss" style={{ transform: `scaleX(${LOSS_MIN / max})` }} />
+              <motion.div className="hbar-fill is-loss" initial={{ scaleX: 0 }} animate={{ scaleX: LOSS_MIN / max }} transition={{ duration: 0.6, delay: 0.15, ease: [0.23, 1, 0.32, 1] }} />
             </div>
           </div>
           <div className="hbar">
@@ -35,7 +36,7 @@ export function Journal() {
               <span>41 min</span>
             </div>
             <div className="hbar-track">
-              <div className="hbar-fill is-gain" style={{ transform: `scaleX(${GAIN_MIN / max})` }} />
+              <motion.div className="hbar-fill is-gain" initial={{ scaleX: 0 }} animate={{ scaleX: GAIN_MIN / max }} transition={{ duration: 0.6, delay: 0.15, ease: [0.23, 1, 0.32, 1] }} />
             </div>
           </div>
           <p className="note">
@@ -52,7 +53,7 @@ export function Journal() {
 
         <div className="card stack-sm">
           <span className="card-title">
-            <Icon name="bell" size={18} /> Un patrón para mirar
+            <Icon name="sparkles" size={18} /> Un patrón para mirar
           </span>
           <p>El martes a las 14:20 duplicaste el tamaño justo después de una pérdida. No es bueno ni malo: solo para que lo veas.</p>
         </div>
@@ -70,7 +71,7 @@ export function Journal() {
             <span>Nada</span>
             <span>Mucho</span>
           </div>
-          {score !== null && <p className="note">Gracias. En el test con usuarios esta respuesta mide si el diario se siente útil o paternalista.</p>}
+          {score !== null && <p className="note">Gracias, usaremos esto para ajustar tu próximo resumen.</p>}
         </div>
       </div>
     </div>

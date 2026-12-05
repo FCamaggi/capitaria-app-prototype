@@ -2,9 +2,30 @@ import type { CSSProperties } from 'react'
 
 const SOURCES = ['520 reseñas de MT5', 'ESMA', 'CMF', 'Plus500', 'eToro', 'XTB']
 
+const EVIDENCE_CARDS = [
+  {
+    finding: '520 reseñas de MT5 en Google Play: la orden se expresa en lotes y no muestra cuánta plata arriesgas',
+    fix: 'Orden en pesos con pérdida máxima antes de confirmar',
+    image: './landing/shot-trade.png',
+    alt: 'Pantalla de orden en Brújula mostrando riesgo en pesos y pérdida máxima',
+  },
+  {
+    finding: 'Para depositar por transferencia hay que enviar el comprobante',
+    fix: 'Cuenta propia para transferir, sin comprobante',
+    image: './landing/shot-deposit.png',
+    alt: 'Depósito en Brújula: cada etapa de la transferencia con su hora, sin enviar comprobante',
+  },
+  {
+    finding: 'Entre 74% y 89% de las cuentas minoristas de CFD en Europa pierde dinero (ESMA)',
+    fix: 'Alerta de margen y diario semanal',
+    image: './landing/shot-alert.png',
+    alt: 'Alerta de margen en Brújula con opciones para cerrar la mitad o revisar el stop loss',
+  },
+] as const
+
 export default function Proof() {
   return (
-    <section className="proof-section landing-wrap" aria-label="Fuentes del diseño">
+    <section className="proof-section landing-wrap" aria-label="Evidencia y fuentes del diseño">
       <div className="proof-row" data-reveal style={{ '--stagger': 0 } as CSSProperties}>
         <p className="proof-lead">Diseñado a partir de</p>
         <ul className="proof-names">
@@ -14,30 +35,32 @@ export default function Proof() {
         </ul>
       </div>
 
-      <div className="world-band">
-        <figure className="world-band-figure" data-reveal style={{ '--stagger': 1 } as CSSProperties}>
-          <img
-            src="./landing/mediterranean-chart-fourteenth-century2.jpg"
-            width={1920}
-            height={1403}
-            alt="Carta náutica portulana del siglo XIV con líneas de rumbo"
-            className="world-drift"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Carta portulana · trazar rumbos y límites antes de zarpar</figcaption>
-        </figure>
-        <figure className="world-band-figure" data-reveal style={{ '--stagger': 2 } as CSSProperties}>
-          <img
-            src="./landing/lascar-santiago-s-skyline-from-the-cerro.jpg"
-            width={1920}
-            height={1275}
-            alt="Vista de Santiago de Chile desde el Cerro Santa Lucía"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Santiago de Chile · donde parte el prototipo</figcaption>
-        </figure>
+      <div className="evidence-grid">
+        {EVIDENCE_CARDS.map((card, idx) => (
+          <article
+            key={card.fix}
+            className="evidence-card"
+            data-reveal
+            style={{ '--stagger': idx } as CSSProperties}
+          >
+            <div className="evidence-copy">
+              <p className="evidence-finding">{card.finding}</p>
+              <h3 className="evidence-fix">{card.fix}</h3>
+            </div>
+            <div className="evidence-shot-wrap">
+              <div className="phone-crop is-evidence">
+                <img
+                  src={card.image}
+                  width={370}
+                  height={824}
+                  alt={card.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )

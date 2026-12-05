@@ -20,7 +20,7 @@ Branch: `main` (new repo). Delivery: `single-pr` not needed; direct push request
 | T2 | S1 S2 S4 | inline (route_task → tier claude, run 203831330c0c) | done | 13 screens in `src/app/`; build green; Playwright walk at 1440 and 390 with no page errors; `impeccable detect` → `[]` |
 | T3 | S3 | agy hydrogen-medium, in-repo with lock (route_task run 055ee34f840f) | done (corrected) | agy: lint 0 FAIL/0 WARN, inspect 0 FAIL/3 WARN; Claude fixed copy figures to match `risk.ts` |
 | T4 | S3 S4 | inline | done | inspect 0 FAIL / 3 WARN (no-footage, grey-body @768, size-count @390); screenshots reviewed |
-| T5 | S6 | inline | blocked: needs commit/push confirmation | README + `.github/workflows/deploy.yml` ready |
+| T5 | S6 | inline | done | commit 8dfcd46 (user confirmed); repo https://github.com/FCamaggi/capitaria-app-prototype ; Pages run 47500213482 success; live smoke test OK |
 
 ## Log
 

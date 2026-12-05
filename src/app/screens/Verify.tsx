@@ -2,7 +2,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { countryName, useStore, type Country } from '../store'
-import { Button, Icon, Row, SimTag, TopBar } from '../ui'
+import { AlertCard, Button, Icon, Row, SimTag, SuccessCheck, TopBar } from '../ui'
 
 const DOCS: Record<Country, { doc: string; idLabel: string; idValue: string; law: string }> = {
   cl: { doc: 'Carnet de identidad', idLabel: 'RUN', idValue: '12.345.678-5', law: 'la ley chilena contra el lavado de activos obliga a conocer a cada cliente' },
@@ -17,25 +17,27 @@ export function Verify() {
   const { state, dispatch } = useStore()
   const doc = DOCS[state.country]
   const [step, setStep] = useState<Step>(state.identity === 'none' ? 0 : 3)
-  const [scan, setScan] = useState<'idle' | 'scanning' | 'read'>('idle')
+  const [scan, setScan] = useState<'idle' | 'scanning' | 'glare' | 'read'>('idle')
+  const [attempts, setAttempts] = useState(0)
   const [selfie, setSelfie] = useState<'idle' | 'checking' | 'ok'>('idle')
 
   useEffect(() => {
     if (scan !== 'scanning') return
-    const id = window.setTimeout(() => setScan('read'), 1800)
+    // With the glare scenario on, the first photo fails with a precise diagnosis.
+    const id = window.setTimeout(() => setScan(state.scenarios.kycGlare && attempts === 1 ? 'glare' : 'read'), 1400)
     return () => window.clearTimeout(id)
-  }, [scan])
+  }, [scan, attempts, state.scenarios.kycGlare])
 
   useEffect(() => {
     if (selfie !== 'checking') return
-    const id = window.setTimeout(() => setSelfie('ok'), 1400)
+    const id = window.setTimeout(() => setSelfie('ok'), 1100)
     return () => window.clearTimeout(id)
   }, [selfie])
 
   // After submission the review "approves" itself, so the demo keeps moving.
   useEffect(() => {
     if (state.identity !== 'review') return
-    const id = window.setTimeout(() => dispatch({ type: 'patch', patch: { identity: 'approved' } }), 3500)
+    const id = window.setTimeout(() => dispatch({ type: 'patch', patch: { identity: 'approved' } }), 3000)
     return () => window.clearTimeout(id)
   }, [state.identity, dispatch])
 
@@ -73,10 +75,10 @@ export function Verify() {
                 <p className="body-muted">Los tomamos de tu registro. Corrige lo que no esté bien.</p>
               </div>
               <div className="quote">
-                <Row label="Nombre" value={`${state.name} Rojas`} />
+                <Row label="Nombre" value={`${state.fullName}`} />
                 <Row label="País" value={countryName(state.country)} />
                 <Row label="Fecha de nacimiento" value="01-01-1990" />
-                <Row label="Ocupación" value="Ingeniera civil" />
+                <Row label="Ocupación" value="Ingeniería civil" />
               </div>
               <Why text={`Lo pedimos porque ${doc.law} (KYC). No lo usamos para venderte nada.`} />
               <Button block onClick={() => setStep(1)}>
@@ -92,6 +94,7 @@ export function Verify() {
                 <p className="body-muted">Por delante, sobre una superficie lisa. Leemos los datos por ti.</p>
               </div>
               <div className={`scan is-${scan}`}>
+                {scan === 'glare' && <span className="scan-glare" aria-hidden="true" />}
                 <div className="scan-card">
                   <Icon name="id" size={40} />
                   <div className="scan-lines">
@@ -105,10 +108,12 @@ export function Verify() {
               {scan === 'read' ? (
                 <div className="quote" aria-live="polite">
                   <Row label={doc.idLabel} value={doc.idValue} />
-                  <Row label="Nombre" value={`${state.name} Rojas`} />
+                  <Row label="Nombre" value={`${state.fullName}`} />
                   <Row label="Vence" value="2031" />
                   <Row label="Lectura" value="Clara, sin reflejos" tone="gain" />
                 </div>
+              ) : scan === 'glare' ? (
+                <AlertCard title={`Detectamos un reflejo sobre tu ${doc.idLabel}`}>Inclina el documento unos 15° y evita la luz directa. No tienes que empezar de nuevo.</AlertCard>
               ) : (
                 <p className="body-muted" aria-live="polite">
                   {scan === 'scanning' ? 'Leyendo el documento…' : 'Tu foto no sale de tu teléfono en el prototipo.'}
@@ -119,8 +124,15 @@ export function Verify() {
                   Continuar
                 </Button>
               ) : (
-                <Button block onClick={() => setScan('scanning')} disabled={scan === 'scanning'}>
-                  {scan === 'scanning' ? 'Leyendo…' : 'Simular foto del documento'}
+                <Button
+                  block
+                  onClick={() => {
+                    setAttempts((a) => a + 1)
+                    setScan('scanning')
+                  }}
+                  loading={scan === 'scanning'}
+                >
+                  {scan === 'scanning' ? 'Leyendo…' : scan === 'glare' ? 'Volver a sacar la foto' : 'Simular foto del documento'}
                 </Button>
               )}
             </>
@@ -147,7 +159,7 @@ export function Verify() {
                   Enviar a revisión
                 </Button>
               ) : (
-                <Button block onClick={() => setSelfie('checking')} disabled={selfie === 'checking'}>
+                <Button block onClick={() => setSelfie('checking')} loading={selfie === 'checking'}>
                   {selfie === 'checking' ? 'Comparando…' : 'Simular selfie'}
                 </Button>
               )}
@@ -156,9 +168,13 @@ export function Verify() {
 
           {step === 3 && (
             <div className="done-state">
-              <span className={`done-icon${state.identity === 'approved' ? ' is-ok' : ''}`}>
-                <Icon name={state.identity === 'approved' ? 'check' : 'shield'} size={28} />
-              </span>
+              {state.identity === 'approved' ? (
+                <SuccessCheck />
+              ) : (
+                <span className="done-icon">
+                  <span className="spinner spinner-lg" aria-hidden="true" />
+                </span>
+              )}
               <h2 className="title">{state.identity === 'approved' ? 'Identidad verificada' : 'Estamos revisando'}</h2>
               <p className="body-muted">
                 {state.identity === 'approved'
@@ -168,6 +184,26 @@ export function Verify() {
               <Button block onClick={() => dispatch({ type: 'go', screen: state.identity === 'approved' ? 'deposit' : 'trade' })}>
                 {state.identity === 'approved' ? 'Hacer mi primer depósito' : 'Seguir practicando'}
               </Button>
+              {state.identity === 'review' ? (
+                <Button block variant="ghost" className="btn-sm demo-btn" onClick={() => dispatch({ type: 'patch', patch: { identity: 'approved' } })}>
+                  <Icon name="next" size={16} /> Aprobar ahora (demo)
+                </Button>
+              ) : (
+                <Button
+                  block
+                  variant="ghost"
+                  className="btn-sm demo-btn"
+                  onClick={() => {
+                    dispatch({ type: 'patch', patch: { identity: 'none' } })
+                    setScan('idle')
+                    setSelfie('idle')
+                    setAttempts(0)
+                    setStep(0)
+                  }}
+                >
+                  <Icon name="reset" size={16} /> Simular de nuevo
+                </Button>
+              )}
             </div>
           )}
         </motion.div>

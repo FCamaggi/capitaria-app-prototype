@@ -12,7 +12,7 @@ A 30–45 year-old professional in Chile, referred by a friend, who has never tr
 
 ## The problem it answers
 
-Public research (517 MT5 Play Store reviews, competitor benchmarks, regulation) points at three drops in the journey:
+Public research (520 MT5 Play Store reviews, competitor benchmarks, regulation) points at three drops in the journey:
 
 1. Trust before the first deposit: who is the legal entity, is it regulated, will I get my money back.
 2. Money in transit: the deposit requires emailing a receipt; nobody tells you where your money is.

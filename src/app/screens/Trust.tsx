@@ -1,29 +1,37 @@
 // Stage 2: "Who am I trading with?" — verifiable trust that changes by country (hypothesis P5).
 import { useState } from 'react'
 import { countryName, useStore, type Country } from '../store'
-import { Row, Segmented, TopBar } from '../ui'
+import { Icon, Row, Segmented, SimTag, TopBar } from '../ui'
 
-// Example data: the real values come from the company's official information after the kickoff.
-const ENTITIES: Record<Country, { entity: string; regulator: string; funds: string }> = {
+// Mock data, clearly labelled: the real values come from the company's official information.
+const ENTITIES: Record<Country, { entity: string; regulator: string; funds: string; registry: string; registryUrl: string }> = {
   cl: {
-    entity: 'Entidad local en Chile',
-    regulator: 'CMF · autorización en trámite',
+    entity: 'Brújula Corredores SpA (simulado)',
+    regulator: 'CMF · Comisión para el Mercado Financiero',
     funds: 'Cuenta bancaria separada de la empresa, en un banco chileno',
+    registry: 'Ver el registro de entidades de la CMF',
+    registryUrl: 'https://www.cmfchile.cl',
   },
   mx: {
-    entity: 'Entidad del grupo para México',
-    regulator: 'CNBV · por confirmar',
+    entity: 'Brújula México (simulado)',
+    regulator: 'CNBV · Comisión Nacional Bancaria y de Valores',
     funds: 'Cuenta separada de la empresa',
+    registry: 'Ver el padrón de entidades de la CNBV',
+    registryUrl: 'https://www.gob.mx/cnbv',
   },
   pe: {
-    entity: 'Entidad del grupo para Perú',
-    regulator: 'SMV · por confirmar',
+    entity: 'Brújula Perú (simulado)',
+    regulator: 'SMV · Superintendencia del Mercado de Valores',
     funds: 'Cuenta separada de la empresa',
+    registry: 'Ver el registro público de la SMV',
+    registryUrl: 'https://www.smv.gob.pe',
   },
   uy: {
-    entity: 'Entidad del grupo para Uruguay',
-    regulator: 'BCU · por confirmar',
+    entity: 'Brújula Uruguay (simulado)',
+    regulator: 'BCU · Banco Central del Uruguay',
     funds: 'Cuenta separada de la empresa',
+    registry: 'Ver el registro del BCU',
+    registryUrl: 'https://www.bcu.gub.uy',
   },
 }
 
@@ -33,7 +41,7 @@ export function Trust() {
   const e = ENTITIES[country]
   return (
     <div className="screen">
-      <TopBar title="¿Con quién opero?" />
+      <TopBar title="¿Con quién opero?" action={<SimTag />} />
       <div className="screen-pad stack-lg">
         <div className="stack-sm">
           <h2 className="title">Quién te atiende, quién la regula y dónde está tu plata</h2>
@@ -50,6 +58,11 @@ export function Trust() {
           <Row label="Regulador" value={e.regulator} />
           <Row label="Dónde está tu plata" value={e.funds} />
         </div>
+        <a className="trust-link" href={e.registryUrl} target="_blank" rel="noreferrer">
+          <Icon name="shield" size={18} />
+          <span>{e.registry}</span>
+          <Icon name="external" size={16} />
+        </a>
         <div className="card stack-sm">
           <span className="card-title">Cómo se ejecuta tu orden</span>
           <p>
@@ -61,7 +74,7 @@ export function Trust() {
           <span className="card-title">Retiros</span>
           <p>Ves cada retiro por etapas, con su hora. La meta pública es que la gran mayoría llegue en menos de 4 horas.</p>
         </div>
-        <p className="fineprint">Datos de ejemplo para el prototipo: se completan con la información oficial de la empresa.</p>
+        <p className="fineprint">Entidad ficticia para el prototipo: se reemplaza por la información oficial de la empresa. El enlace lleva al sitio real del regulador.</p>
       </div>
     </div>
   )

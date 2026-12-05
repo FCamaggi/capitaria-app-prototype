@@ -100,6 +100,14 @@ export const SCREENS: ScreenMeta[] = [
     proves: 'Cada etapa del retiro con su hora y, justo después de un retiro exitoso, la invitación a referir con el beneficio explicado.',
   },
   {
+    id: 'account',
+    title: 'Cuenta',
+    stage: 'Todas las etapas',
+    hypothesis: 'P3 · P5',
+    frictions: 'F5 · F6 · F2',
+    proves: 'Todo lo del cliente en un lugar: identidad, depósitos, retiros, su semana, la entidad que lo atiende y su ejecutiva con nombre.',
+  },
+  {
     id: 'executive',
     title: 'Vista de la ejecutiva',
     stage: 'Proceso comercial',

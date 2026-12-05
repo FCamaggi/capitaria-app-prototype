@@ -4,23 +4,23 @@ type CountryKey = 'Chile' | 'México' | 'Perú' | 'Uruguay'
 
 const REGULATORS: Record<CountryKey, { entity: string; regulator: string; execution: string }> = {
   Chile: {
-    entity: 'Entidad local (dato de ejemplo)',
-    regulator: 'CMF · autorización en trámite (a confirmar)',
+    entity: 'Brújula Corredores SpA (simulado)',
+    regulator: 'CMF',
     execution: 'Se informa si la empresa es tu contraparte',
   },
   México: {
-    entity: 'Entidad local México (dato de ejemplo)',
-    regulator: 'CNBV (a confirmar)',
+    entity: 'Brújula México (simulado)',
+    regulator: 'CNBV',
     execution: 'Se informa si la empresa es tu contraparte',
   },
   Perú: {
-    entity: 'Entidad local Perú (dato de ejemplo)',
-    regulator: 'SMV (a confirmar)',
+    entity: 'Brújula Perú (simulado)',
+    regulator: 'SMV',
     execution: 'Se informa si la empresa es tu contraparte',
   },
   Uruguay: {
-    entity: 'Entidad local Uruguay (dato de ejemplo)',
-    regulator: 'BCU (a confirmar)',
+    entity: 'Brújula Uruguay (simulado)',
+    regulator: 'BCU',
     execution: 'Se informa si la empresa es tu contraparte',
   },
 }
@@ -88,7 +88,7 @@ export default function Features() {
         </article>
 
         {/* 2. Reversed: fragment top, text bottom */}
-        <article className="feature-cell is-reversed" data-reveal style={{ '--stagger': 1 } as CSSProperties}>
+        <article className="feature-cell" data-reveal style={{ '--stagger': 1 } as CSSProperties}>
           <div className="feature-text">
             <h3 className="feature-title">Un diario sin sermones</h3>
             <p className="feature-desc">
@@ -160,7 +160,7 @@ export default function Features() {
         </article>
 
         {/* 4. Reversed: fragment top, text bottom */}
-        <article className="feature-cell is-reversed" data-reveal style={{ '--stagger': 0 } as CSSProperties}>
+        <article className="feature-cell" data-reveal style={{ '--stagger': 0 } as CSSProperties}>
           <div className="feature-text">
             <h3 className="feature-title">Tu retiro, hora a hora</h3>
             <p className="feature-desc">
@@ -212,7 +212,7 @@ export default function Features() {
         </article>
 
         {/* 6. Reversed: fragment top, text bottom */}
-        <article className="feature-cell is-reversed" data-reveal style={{ '--stagger': 2 } as CSSProperties}>
+        <article className="feature-cell" data-reveal style={{ '--stagger': 2 } as CSSProperties}>
           <div className="feature-text">
             <h3 className="feature-title">Depositar sin enviar comprobantes</h3>
             <p className="feature-desc">

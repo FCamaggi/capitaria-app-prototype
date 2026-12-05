@@ -1,5 +1,5 @@
 // Prototype layout: on desktop the presenter guide sits beside the phone; on a phone the app fills the screen.
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Guide } from './Guide'
 import { Phone } from './Phone'
@@ -72,8 +72,10 @@ function Layout() {
 
 export default function Prototype() {
   return (
-    <StoreProvider>
-      <Layout />
-    </StoreProvider>
+    <MotionConfig reducedMotion="user">
+      <StoreProvider>
+        <Layout />
+      </StoreProvider>
+    </MotionConfig>
   )
 }

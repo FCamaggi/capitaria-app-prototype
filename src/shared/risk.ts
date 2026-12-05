@@ -109,14 +109,32 @@ export function quoteFromRisk(
   }
 }
 
+/** Price decimals for display: two for prices under 1.000, none above. */
+export function decimalsOf(instrument: Instrument): number {
+  return instrument.price >= 1000 ? 0 : 2
+}
+
+export function instrumentBySymbol(symbol: string): Instrument {
+  return INSTRUMENTS.find((i) => i.symbol === symbol) ?? INSTRUMENTS[0]
+}
+
+export type Timeframe = '1H' | '1D' | '1S'
+
+/** Each timeframe is a different seed and range, so switching it redraws a believable history. */
+export const TIMEFRAMES: Record<Timeframe, { seed: number; range: number; label: string }> = {
+  '1H': { seed: 11, range: 0.5, label: 'Última hora' },
+  '1D': { seed: 7, range: 1, label: 'Hoy' },
+  '1S': { seed: 23, range: 2.2, label: 'Esta semana' },
+}
+
 /** Deterministic pseudo-random walk for charts, so every visit shows the same mock history. */
-export function priceSeries(instrument: Instrument, points = 60, seed = 7): number[] {
+export function priceSeries(instrument: Instrument, points = 60, seed = 7, range = 1): number[] {
   let state = seed
   const rand = () => {
     state = (state * 16807) % 2147483647
     return state / 2147483647
   }
-  const step = instrument.suggestedStop / 3
+  const step = (instrument.suggestedStop / 3) * range
   const series: number[] = []
   let value = instrument.price - step * 6
   for (let i = 0; i < points; i += 1) {

@@ -6,9 +6,9 @@ interface CopilotResponse {
 }
 
 const EXAMPLES = [
-  '¿compro dólares hoy?',
-  '¿por qué me cerraron la operación?',
-  '¿cuándo llega mi depósito?',
+  '¿Compro dólares hoy?',
+  '¿Por qué me cerraron la operación?',
+  '¿Cuándo llega mi depósito?',
 ]
 
 function normalizeQuery(value: string): string {
@@ -51,7 +51,7 @@ function answerForQuery(raw: string): CopilotResponse {
 }
 
 export default function Showcase() {
-  const [question, setQuestion] = useState('¿qué es el margen?')
+  const [question, setQuestion] = useState('¿Qué es el margen?')
   const [handoffClicked, setHandoffClicked] = useState(false)
 
   const response = answerForQuery(question)
@@ -94,7 +94,7 @@ export default function Showcase() {
                 </button>
                 {handoffClicked && (
                   <p className="copilot-handoff-note" role="status">
-                    En el prototipo (<a href="#/app" className="text-link">#/app</a>) se abre la conversación con Daniela con este resumen.
+                    <a href="#/app" className="text-link">En el prototipo</a> se abre la conversación con Daniela con este resumen.
                   </p>
                 )}
               </>
@@ -119,28 +119,19 @@ export default function Showcase() {
           </p>
         </div>
 
-        <aside className="showcase-world" data-reveal style={{ '--stagger': 2 } as CSSProperties} aria-label="Referencias del mundo de Brújula">
-          <figure className="world-plate">
-            <img
-              src="./landing/antique-gold-compass-unsplash.jpg"
-              width={1920}
-              height={1267}
-              alt="Brújula dorada antigua sobre tela azul y blanca"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Brújula de bolsillo · orientar antes de entrar</figcaption>
-          </figure>
-          <figure className="world-plate">
-            <img
-              src="./landing/20-mil-pesos.jpg"
-              width={1920}
-              height={1280}
-              alt="Billete chileno de veinte mil pesos"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Veinte mil pesos · riesgo definido en moneda local</figcaption>
+        <aside className="showcase-shot" data-reveal style={{ '--stagger': 2 } as CSSProperties} aria-label="Vista del copiloto en la app">
+          <figure className="phone-crop-card">
+            <div className="phone-crop">
+              <img
+                src="./landing/shot-copilot.png"
+                width={370}
+                height={824}
+                alt="Pantalla del copiloto financiero en Brújula respondiendo con los datos de la cuenta"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>Copiloto en la app · traspaso con resumen a Daniela</figcaption>
           </figure>
         </aside>
       </div>

@@ -9,9 +9,9 @@ export default function Hero() {
   const [riskClp, setRiskClp] = useState(20_000)
   const [amountInput, setAmountInput] = useState(formatClp(20_000))
   const [stopDistance, setStopDistance] = useState(4)
-  const [showProtoHint, setShowProtoHint] = useState(false)
 
   const quote = quoteFromRisk(USD_CLP, riskClp, stopDistance, 'buy')
+  const tradeHref = `#/app?screen=trade&risk=${Math.max(0, Math.round(riskClp))}&stop=${stopDistance}`
 
   const handleAmountChange = (raw: string) => {
     setAmountInput(raw)
@@ -130,20 +130,12 @@ export default function Hero() {
             </p>
           )}
 
-          <button
-            type="button"
+          <a
+            href={tradeHref}
             className="ticket-confirm"
-            aria-disabled="true"
-            onClick={() => setShowProtoHint(true)}
           >
             Confirmar compra
-          </button>
-
-          {showProtoHint && (
-            <p className="ticket-proto-note" role="status">
-              Es un prototipo: la orden real vive en <a href="#/app">#/app</a>
-            </p>
-          )}
+          </a>
         </section>
       </div>
     </header>
