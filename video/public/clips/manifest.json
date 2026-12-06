@@ -1,0 +1,57 @@
+{
+  "fps": 30,
+  "width": 780,
+  "height": 1688,
+  "chapters": [
+    {
+      "id": "welcome",
+      "file": "clips/welcome.mp4",
+      "durationInFrames": 358
+    },
+    {
+      "id": "signup",
+      "file": "clips/signup.mp4",
+      "durationInFrames": 345
+    },
+    {
+      "id": "home",
+      "file": "clips/home.mp4",
+      "durationInFrames": 337
+    },
+    {
+      "id": "trade",
+      "file": "clips/trade.mp4",
+      "durationInFrames": 501
+    },
+    {
+      "id": "position",
+      "file": "clips/position.mp4",
+      "durationInFrames": 273
+    },
+    {
+      "id": "copilot",
+      "file": "clips/copilot.mp4",
+      "durationInFrames": 418
+    },
+    {
+      "id": "verify",
+      "file": "clips/verify.mp4",
+      "durationInFrames": 481
+    },
+    {
+      "id": "deposit",
+      "file": "clips/deposit.mp4",
+      "durationInFrames": 381
+    },
+    {
+      "id": "journal",
+      "file": "clips/journal.mp4",
+      "durationInFrames": 301
+    },
+    {
+      "id": "withdraw",
+      "file": "clips/withdraw.mp4",
+      "durationInFrames": 435
+    }
+  ]
+}

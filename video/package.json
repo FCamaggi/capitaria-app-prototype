@@ -1,0 +1,25 @@
+{
+  "name": "brujula-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node scripts/record.mjs",
+    "studio": "remotion studio",
+    "render:walkthrough": "remotion render Walkthrough out/brujula-walkthrough.mp4",
+    "render:launch": "remotion render Launch out/brujula-launch.mp4",
+    "typecheck": "tsc --noEmit",
+    "music": "node tools/music.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "~5.9"
+  }
+}
