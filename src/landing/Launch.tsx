@@ -1,4 +1,4 @@
-// Launch film: the 20-second brag video of the prototype, right after the hero.
+// Walkthrough film (video/, Remotion): every journey stage of the prototype, right after the hero.
 export default function Launch() {
   return (
     <section className="launch-section" aria-labelledby="launch-title">
@@ -6,7 +6,7 @@ export default function Launch() {
         <h2 id="launch-title" className="launch-title">
           Mira Brújula en acción.
         </h2>
-        <p className="launch-sub">Veinte segundos con la app en uso.</p>
+        <p className="launch-sub">Un recorrido de dos minutos y medio, de la cuenta de práctica al retiro.</p>
       </div>
       <div className="launch-frame" data-reveal>
         <video
@@ -15,7 +15,7 @@ export default function Launch() {
           playsInline
           preload="none"
           poster="./landing/launch-poster.jpg"
-          aria-label="Video de lanzamiento de Brújula, 20 segundos, con música"
+          aria-label="Recorrido por Brújula, 2 minutos y 34 segundos, con música"
         >
           <source src="./landing/launch.mp4" type="video/mp4" />
         </video>
