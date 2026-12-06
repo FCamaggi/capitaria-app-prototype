@@ -8,7 +8,6 @@ import Launch from './Launch'
 import Showcase from './Showcase'
 import HowItWorks from './HowItWorks'
 import Features from './Features'
-import Stats from './Stats'
 import Proof from './Proof'
 import Faq from './Faq'
 import Cta from './Cta'
@@ -48,7 +47,6 @@ export default function Landing() {
       <Showcase />
       <HowItWorks />
       <Features />
-      <Stats />
       <Proof />
       <Faq />
       <Cta />

@@ -128,7 +128,7 @@ function StreamText({ text, stream }: { text: string; stream: boolean }) {
 }
 
 export default function Showcase() {
-  const [activeId, setActiveId] = useState<TabId>('copilot')
+  const [activeId, setActiveId] = useState<TabId>('trade')
   const [messages, setMessages] = useState<Message[]>([])
   const [typing, setTyping] = useState(false)
   const [draft, setDraft] = useState('')
@@ -278,7 +278,7 @@ export default function Showcase() {
     <section id="copiloto" className="showcase copilot-section landing-wrap" aria-labelledby="copilot-title">
       <div className="copilot-copy" data-reveal style={{ '--stagger': 0 } as CSSProperties}>
         <h2 id="copilot-title" className="copilot-title">
-          Un copiloto que usa tus números.
+          Lo que cambia al operar con Brújula.
         </h2>
 
         <LayoutGroup id="showcase-tabs">

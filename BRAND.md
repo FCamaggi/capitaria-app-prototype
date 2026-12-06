@@ -18,8 +18,11 @@ Brújula is presented as a concept for the Capitaria App Challenge. It uses Capi
 
 Why the brand green is restricted: it is close to the gain green, and a green action reads as "profit". Restricting it to the chevron keeps risk unambiguous.
 
+## Logo
+The logo is the compass mark: a dark disc, a thin ring, four ticks and the green chevron as the needle, pointing forward. The bare chevron is not the logo; it is the needle and the forward cue on actions.
+
 ## Lockup
-`<Lockup />`: chevron + "Brújula" + "POR CAPITARIA". Minimum size `sm` (16 px chevron). Keep a clear space of one chevron width around it.
+`<Lockup />`: compass mark + "Brújula" + "POR CAPITARIA". Minimum size `sm`. Keep a clear space of half the mark's diameter around it. Files and the full kit: `BRAND-KIT.md`.
 
 ## Motion
 On the launch splash the needle swings in and settles pointing forward (spring, about 0.6 s). It respects `prefers-reduced-motion`.
