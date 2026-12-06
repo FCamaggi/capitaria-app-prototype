@@ -53,12 +53,14 @@ export function Mark({ size = 28, animated = false }: { size?: number; animated?
   )
 }
 
-/** Product lockup: chevron + name, endorsed by Capitaria. */
-export function Lockup({ size = 'md', endorse = true }: { size?: 'sm' | 'md' | 'lg'; endorse?: boolean }) {
+/** Product lockup: the compass mark (logo) + name, endorsed by Capitaria. The needle swings in once. */
+export function Lockup({ size = 'md', endorse = true, animated = true }: { size?: 'sm' | 'md' | 'lg'; endorse?: boolean; animated?: boolean }) {
   const h = size === 'lg' ? 30 : size === 'sm' ? 16 : 22
   return (
     <span className={`lockup lockup-${size}`}>
-      <Chevron height={h} className="lockup-chevron" />
+      <span className="lockup-mark">
+        <Mark size={Math.round(h * 1.45)} animated={animated} />
+      </span>
       <span className="lockup-text">
         <span className="lockup-name">Brújula</span>
         {endorse && <span className="lockup-endorse">por Capitaria</span>}

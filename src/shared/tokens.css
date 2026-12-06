@@ -121,14 +121,14 @@ button {
   }
 }
 
-/* Brand lockup: Capitaria chevron + product name, endorsed by Capitaria. */
+/* Brand lockup: compass mark (the logo) + product name, endorsed by Capitaria. */
 .lockup {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
   color: inherit;
 }
-.lockup-chevron {
+.lockup-mark {
   flex: none;
 }
 .lockup-text {

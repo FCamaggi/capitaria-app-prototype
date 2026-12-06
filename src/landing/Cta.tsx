@@ -64,11 +64,6 @@ export default function Cta() {
               </li>
             ))}
           </ul>
-
-          <button type="submit" form="cta-form" className="compare-cta">
-            Empezar a practicar
-            <Chevron height={13} className="cta-chevron" />
-          </button>
         </article>
 
         <article className="compare-card is-other" aria-label="La orden en lotes">
